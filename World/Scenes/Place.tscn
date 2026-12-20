@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b1vhabsw7q0hk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ogq8d"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hyap7"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eg0p3"]
+material = SubResource("StandardMaterial3D_hyap7")
+
+[node name="Place" type="StaticBody3D" unique_id=1750747381]
+transform = Transform3D(2, 0, 0, 0, 0.25, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=567275057]
+shape = SubResource("BoxShape3D_ogq8d")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1712086874]
+mesh = SubResource("BoxMesh_eg0p3")
