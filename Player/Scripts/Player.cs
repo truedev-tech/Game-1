@@ -32,6 +32,9 @@ public partial class Player : CharacterBody3D                   // Корнев�
     public int pose = is_stand;                                 // Текущая поза персонажа (только вне боя: is_stand / is_crouch)
     public bool weapon_drawn = false;                           // Флаг «оружие в руках» (аналог is_battle); переключается по "Battle Mode"
 
+    [Export] public float gamepad_sensitivity = 2.0f; // Чувствительность правого стика (градусов в секунду)
+    [Export] public float gamepad_deadzone = 0.2f;    // Мёртвая зона стика
+
     public override void _Ready()                               // Вызывается один раз при добавлении узла в дерево
     {                                                           // Открываем тело метода _Ready
         Input.SetMouseMode(Input.MouseModeEnum.Captured);       // Захватываем мышь
@@ -40,6 +43,7 @@ public partial class Player : CharacterBody3D                   // Корнев�
 
     public override void _PhysicsProcess(double delta)          // Вызывается каждый физический кадр
     {                                                           // Открываем тело метода _PhysicsProcess
+        _handle_gamepad_look(delta);
         _handle_movement();                                     // Читаем ввод и обновляем направление движения
         MoveAndSlide();                                         // Двигаем тело с учётом коллизий
 
@@ -49,6 +53,10 @@ public partial class Player : CharacterBody3D                   // Корнев�
 
     public override void _Input(InputEvent @event)              // Вызывается на каждое событие ввода
     {                                                           // Открываем тело метода _Input
+        if (@event.IsActionPressed("Battle Mode"))
+        {
+            GD.Print($"[Player] weapon_drawn = {weapon_drawn}"); // ← добавьте эту строку
+        }
         if (@event.IsActionPressed("ui_cancel"))                // Если нажат Esc
             GetTree().Quit();                                   // Выходим из игры
 
@@ -117,6 +125,26 @@ public partial class Player : CharacterBody3D                   // Корнев�
             camera_pivot.Rotation = rot;                        // Применяем
         }                                                       // Закрываем блок if
     }                                                           // Закрываем тело метода
+
+    private void _handle_gamepad_look(double delta)
+    {
+        Vector2 look_dir = Input.GetVector("Look Left", "Look Right", "Look Up", "Look Down"); // X: влево/вправо, Y: вверх/вниз
+
+        if (look_dir.Length() < gamepad_deadzone) // Если стик в мёртвой зоне — ничего не делаем
+            return;
+
+        // Горизонталь: вращаем camera_pivot по Y
+        var rot = camera_pivot.Rotation;
+        rot.Y -= look_dir.X * gamepad_sensitivity * (float)delta;
+        camera_pivot.Rotation = rot;
+
+        // Вертикаль: вращаем camera_pivot по X с ограничением
+        rot = camera_pivot.Rotation;
+        rot.X -= look_dir.Y * gamepad_sensitivity * (float)delta;
+        float limitRadians = Mathf.DegToRad(cameraLimitDeg);
+        rot.X = Mathf.Clamp(rot.X, -limitRadians, limitRadians);
+        camera_pivot.Rotation = rot;
+    }
 
     private void _set_ray_cast_selection()                      // Настраивает RayCast3D для поиска врагов
     {                                                           // Открываем тело метода

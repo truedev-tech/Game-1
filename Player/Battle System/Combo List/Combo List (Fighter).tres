@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Combo_List" format=3 uid="uid://3aj3en234ykf"]
+
+[ext_resource type="Script" uid="uid://u1rbd4g6v6dm" path="res://Player/Battle System/ComboTransition.cs" id="1_avapo"]
+[ext_resource type="Resource" uid="uid://duv72bq7ec0g2" path="res://Player/Battle System/Combo List/Combo_Starter.tres" id="2_1qx7c"]
+[ext_resource type="Resource" uid="uid://cu8dpqm8ep1ob" path="res://Player/Battle System/Combo List/Combo_Cross.tres" id="3_urejx"]
+[ext_resource type="Script" uid="uid://bin5pm2l62kyk" path="res://Player/Battle System/Combo_List.cs" id="4_0iwu8"]
+
+[resource]
+script = ExtResource("4_0iwu8")
+entries = Array[ExtResource("1_avapo")]([ExtResource("2_1qx7c"), ExtResource("3_urejx")])
+metadata/_custom_type_script = "uid://bin5pm2l62kyk"

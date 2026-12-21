@@ -7,6 +7,6 @@
 [resource]
 script = ExtResource("2_1h64r")
 from_attack = ExtResource("1_axjfm")
-input_key = "Attack 2"
+input_key = "Attack 1"
 to_attack = ExtResource("3_o1o7v")
 metadata/_custom_type_script = "uid://u1rbd4g6v6dm"

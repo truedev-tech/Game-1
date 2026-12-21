@@ -1,26 +1,28 @@
-using Godot;                                                    // Подключаем пространство имён Godot
+using Godot;
 
-public partial class Movement : State                          // Класс Movement, наследующий State
+public partial class Movement : State
 {
-    public override void _PhysicsProcess(double delta)          // Вызывается каждый физический кадр
+    private float gravity = ProjectSettings.GetSetting("physics/2d/default_gravity").AsSingle();
+
+    public override void _PhysicsProcess(double delta)
     {
-        var direction = player.direction;                       // Текущее направление движения
+        var direction = player.direction;
 
-        if (!player.IsOnFloor())                                // Если персонаж в воздухе
-            player.Velocity += new Vector3(0, -player.player_p.gravity * (float)delta, 0); // Применяем гравитацию
+        if (!player.IsOnFloor())
+            player.Velocity += new Vector3(0, -gravity * (float)delta, 0);
 
-        var ap = player.AnimPlayer;                             // Ссылка на AnimationPlayer
-        if (direction != Vector3.Zero)                          // Если персонаж движется
+        var ap = player.AnimPlayer;
+        bool attacking = player.battle_system != null && player.battle_system.IsAttacking;
+
+        if (direction != Vector3.Zero && !attacking)           // Анимацию бега запускаем ТОЛЬКО если не атакуем
         {
-            if (ap.CurrentAnimation != "Player/Run")            // Если текущая анимация — не Run
-            {
-                ap.Play("Player/Run");                          // Запускаем анимацию бега
-            }
+            if (ap.CurrentAnimation != "Player/Run")
+                ap.Play("Player/Run");
         }
 
-        var v = player.Velocity;                                // Копируем скорость
-        v.X = direction.X * player.player_p.speed;                  // Берём скорость из Parameters_P
-        v.Z = direction.Z * player.player_p.speed;                  // Берём скорость из Parameters_P
-        player.Velocity = v;                                    // Применяем обратно
+        var v = player.Velocity;
+        v.X = direction.X * player.player_p.speed;              // Скорость движения оставляем — персонаж может двигаться во время атаки
+        v.Z = direction.Z * player.player_p.speed;
+        player.Velocity = v;
     }
 }

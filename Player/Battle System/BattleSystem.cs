@@ -13,8 +13,15 @@ public partial class BattleSystem : Node                       // Ядро бо�
     private bool _is_charging = false;                          // Флаг «идёт зарядка» (runtime)
     private string _pending_input_key = "";                     // Буферизованный ключ ввода (runtime)
 
+    public bool IsAttacking => _current_attack != null;
+
     public override void _Ready()                               // Вызывается один раз при добавлении узла в дерево
     {                                                           // Открываем тело метода _Ready
+        if (hitbox == null)
+        {
+            hitbox = GetNodeOrNull<Hitbox>("Hitbox")
+                     ?? GetParent().GetNodeOrNull<Hitbox>("Hitbox"); // Hitbox теперь sibling (под X Bot)
+        }
         if (player == null)                                     // Fallback: если player не назначен
         {                                                       // Открываем блок if
             var parent = GetParent();                           // Родитель BattleSystem
@@ -55,7 +62,7 @@ public partial class BattleSystem : Node                       // Ядро бо�
 
         if (@event.IsActionPressed("Attack 1") || @event.IsActionPressed("Attack 2")) // Если нажата кнопка атаки
         {                                                       // Открываем блок if
-            string button = @event.IsActionPressed("Attack 1") ? "Attack1" : "Attack2"; // Какая именно кнопка нажата
+            string button = @event.IsActionPressed("Attack 1") ? "Attack 1" : "Attack 2"; // Какая именно кнопка нажата
             string input_key = GetInputKey(button);             // Полный ключ ввода (с учётом направления)
             _pending_input_key = input_key;                     // Запоминаем (буферизация — на будущее)
 

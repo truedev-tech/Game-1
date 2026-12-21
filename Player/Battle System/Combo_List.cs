@@ -7,15 +7,17 @@ public partial class Combo_List : Resource                     // Объявля
     [Export] public Godot.Collections.Array<ComboTransition> entries = new(); // Таблица переходов: каждая запись — (from_attack, input_key) → to_attack
                                                                               // from_attack == null → это стартер (переход из нейтрального состояния)
 
-    public AttackData FindStarter(string input_key)             // Публичный метод: найти стартер по ключу ввода (из нейтрального состояния); возвращает null, если нет
-    {                                                           // Открываем тело метода FindStarter
-        foreach (var entry in entries)                          // Проходим по всем записям таблицы
-        {                                                       // Открываем тело цикла
-            if (entry.from_attack == null && entry.input_key == input_key) // Если это стартер (from_attack == null) И ключ ввода совпадает
-                return entry.to_attack;                         // Возвращаем атаку-цель
-        }                                                       // Закрываем тело цикла
-        return null;                                            // Если ничего не нашли — возвращаем null
-    }                                                           // Закрываем тело метода FindStarter
+    public AttackData FindStarter(string input_key)
+    {
+        foreach (var entry in entries)
+        {
+            if (entry.from_attack == null && entry.input_key == input_key)
+            {
+                return entry.to_attack;
+            }
+        }
+        return null;
+    }
 
     public AttackData FindNext(AttackData current, string input_key) // Публичный метод: найти следующую атаку из текущей по ключу ввода; null, если перехода нет
     {                                                           // Открываем тело метода FindNext
