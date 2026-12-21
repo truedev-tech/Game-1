@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cqu8xr8q35mgw"]
+
+[ext_resource type="Script" uid="uid://d3y4yqih4xcxv" path="res://User Interface/Scripts/StaminaBar.cs" id="1_ii703"]
+
+[node name="StaminaBar" type="ProgressBar" unique_id=1614481178]
+offset_right = 328.0
+offset_bottom = 27.0
+size_flags_vertical = 3
+max_value = 1000.0
+fill_mode = 1
+show_percentage = false
+script = ExtResource("1_ii703")

@@ -1,143 +1,149 @@
-using Godot;                                                    // Подключаем пространство имён Godot — даёт доступ ко всем классам движка (Node3D, Vector3, Input и т.д.)
+using Godot;                                                    // Доступ к CharacterBody3D, Vector3, Input и т.д.
 
-public partial class Player : CharacterBody3D                   // Объявляем класс Player, наследующий CharacterBody3D; partial обязателен для C#-скриптов Godot
-{                                                               // Открываем тело класса
-    [Export] public Parameters_P player_p;                               // Ссылка на ресурс с параметрами игрока (скорость, гравитация и т.д.); public — чтобы State-скрипты могли обращаться к player.player_p
+public partial class Player : CharacterBody3D                   // Корневой контроллер персонажа; partial обязателен для C#-скриптов Godot
+{                                                               // Открываем тело класса Player
 
-    [Export] public float selection_range;                      // Экспортируемая переменная: дистанция, на которой RayCast «видит» врага для выбора цели
-    [Export] public float mouse_sensitivity;                    // Экспортируемая переменная: чувствительность мыши при вращении камеры
-    [Export] public int cameraLimitDeg;                         // Экспортируемая переменная: максимальный угол наклона камеры вверх/вниз в градусах
-    [Export] public Node3D camera_pivot;                        // Экспортируемая ссылка на узел-«шарнир» камеры, который вращается от мыши
-    [Export] public Camera3D camera_3D;                         // Экспортируемая ссылка на саму камеру; нужна для вычисления направления движения относительно взгляда
-    [Export] public Node3D player;                              // Экспортируемая ссылка на визуальную модель персонажа (её вращаем по направлению движения)
-    [Export] public AnimationPlayer AnimPlayer;                 // Экспортируемая ссылка на AnimationPlayer — проигрывает анимации персонажа
-    [Export] public RayCast3D EnemyRayCast;                     // Экспортируемая ссылка на RayCast3D — «луч», который ищет врагов перед камерой
+    [Export] public Parameters_P player_p;                      // Ссылка на ресурс с параметрами игрока; назначается ТОЛЬКО в инспекторе (без fallback)
 
-    public Node3D selectedEnemy;                                // Враг, на которого сейчас наведён прицел (подсвечен, но ещё не залочен)
-    public Node3D lockOnEnemy;                                  // Враг, на которого игрок залочил камеру (следит за ним постоянно)
-    public Vector3 direction;                                   // Текущее направление движения персонажа в мировых координатах (нормализованный вектор)
+    [Export] public BattleSystem battle_system;                 // Ссылка на боевую систему; назначается в инспекторе
+    [Export] public ActionGauge action_gauge;                   // Ссылка на шкалу действий; назначается в инспекторе
 
-    public bool animationPause = false;                         // Флаг «паузы анимации»: если true — StateMachine не меняет состояние (например, во время катсцены или удара)
+    [Export] public float selection_range;                      // Дистанция, на которой RayCast «видит» врага
+    [Export] public float mouse_sensitivity;                    // Чувствительность мыши
+    [Export] public int cameraLimitDeg;                         // Лимит наклона камеры вверх/вниз (градусы)
+    [Export] public Node3D camera_pivot;                        // Узел-«шарнир» камеры, вращается от мыши
+    [Export] public Camera3D camera_3D;                         // Сама камера
+    [Export] public Node3D player;                              // Визуальная модель персонажа (её вращаем по направлению движения)
+    [Export] public AnimationPlayer AnimPlayer;                 // AnimationPlayer — проигрывает анимации
+    [Export] public RayCast3D EnemyRayCast;                     // RayCast3D — ищет врагов для target lock
 
-    public bool isDodging = false;                              // Флаг «персонаж сейчас в кувырке»; во время кувырка направление фиксируется
-    public Vector3 dodgeDirection;                              // Направление, в котором был начат кувырок (сохраняется, чтобы кувырок шёл по прямой)
+    public Node3D selectedEnemy;                                // Враг под прицелом (подсвечен, но не залочен)
+    public Node3D lockOnEnemy;                                  // Враг, на которого залочена камера
+    public Vector3 direction;                                   // Текущее направление движения (runtime)
 
-    public const int is_crouch = 0;                             // Константа-идентификатор позы «присед» (значение 0)
-    public const int is_stand = 1;                             // Константа-идентификатор позы «стоя» (значение 1)
-    public const int is_battle = 2;                             // Константа-идентификатор позы «боевая стойка» (значение 2)
+    public bool animationPause = false;                         // Флаг «паузы анимации»: если true — StateMachine не меняет состояние
 
-    public int pose = is_stand;                                 // Текущая поза персонажа; по умолчанию — «стоя»
+    public bool isDodging = false;                              // Флаг «персонаж в кувырке»
+    public Vector3 dodgeDirection;                              // Направление кувырка (фиксируется на время кувырка)
 
-    public override void _Ready()                               // Переопределяем _Ready — вызывается один раз при появлении узла в дереве сцены
+    public const int is_crouch = 0;                             // Константа-идентификатор позы «присед»
+    public const int is_stand = 1;                             // Константа-идентификатор позы «стоя»
+
+    public int pose = is_stand;                                 // Текущая поза персонажа (только вне боя: is_stand / is_crouch)
+    public bool weapon_drawn = false;                           // Флаг «оружие в руках» (аналог is_battle); переключается по "Battle Mode"
+
+    public override void _Ready()                               // Вызывается один раз при добавлении узла в дерево
     {                                                           // Открываем тело метода _Ready
-        Input.SetMouseMode(Input.MouseModeEnum.Captured);       // Захватываем мышь — курсор скрывается и «прилипает» к центру окна
-        _set_ray_cast_selection();                              // Настраиваем RayCast3D (длину луча и исключение самого игрока)
+        Input.SetMouseMode(Input.MouseModeEnum.Captured);       // Захватываем мышь
+        _set_ray_cast_selection();                              // Настраиваем RayCast3D
     }                                                           // Закрываем тело метода _Ready
 
-    public override void _PhysicsProcess(double delta)          // Переопределяем _PhysicsProcess — вызывается каждый физический кадр (по умолчанию 60 раз/сек)
+    public override void _PhysicsProcess(double delta)          // Вызывается каждый физический кадр
     {                                                           // Открываем тело метода _PhysicsProcess
-        _handle_movement(delta);                                     // Считываем ввод и обновляем направление движения (direction)
-        MoveAndSlide();                                         // Двигаем тело с учётом коллизий (стандартный метод CharacterBody3D)
+        _handle_movement();                                     // Читаем ввод и обновляем направление движения
+        MoveAndSlide();                                         // Двигаем тело с учётом коллизий
 
-        if (lockOnEnemy != null)                                // Если игрок залочил врага (lockOnEnemy существует)
-            _set_lock_on_camera();                              // Поворачиваем камеру так, чтобы она смотрела на залоченного врага
+        if (lockOnEnemy != null)                                // Если враг залочен
+            _set_lock_on_camera();                              // Поворачиваем камеру к врагу
     }                                                           // Закрываем тело метода _PhysicsProcess
 
-    public override void _Input(InputEvent @event)              // Переопределяем _Input — вызывается на каждое событие ввода (мышь, клавиатура, геймпад)
+    public override void _Input(InputEvent @event)              // Вызывается на каждое событие ввода
     {                                                           // Открываем тело метода _Input
-        if (@event.IsActionPressed("ui_cancel"))                // Если нажата кнопка действия "ui_cancel" (обычно Esc)
-            GetTree().Quit();                                   // Выходим из игры (закрываем приложение)
+        if (@event.IsActionPressed("ui_cancel"))                // Если нажат Esc
+            GetTree().Quit();                                   // Выходим из игры
 
-        if (lockOnEnemy == null)                                // Если залоченного врага нет (камера свободна)
-            _handle_lookup(@event);                             // Обрабатываем вращение камеры мышью
+        if (@event.IsActionPressed("Battle Mode"))              // Если нажата кнопка переключения боевого режима
+            weapon_drawn = !weapon_drawn;                       // Переключаем флаг «оружие в руках» (вход/выход из боя)
 
-        var eRot = EnemyRayCast.Rotation;                       // Копируем текущее вращение RayCast3D в локальную переменную (чтобы менять только нужную ось)
-        eRot.Y = camera_pivot.Rotation.Y;                       // Поворачиваем RayCast по горизонтали вслед за камерой — луч смотрит туда же, куда смотрит игрок
-        EnemyRayCast.Rotation = eRot;                           // Применяем изменённое вращение обратно к RayCast3D
+        if (lockOnEnemy == null)                                // Если враг не залочен
+            _handle_lookup(@event);                             // Вращаем камеру от мыши
 
-        _check_current_enemy();                                 // Проверяем, не попал ли луч в нового врага — обновляем selectedEnemy
+        var eRot = EnemyRayCast.Rotation;                       // Копируем вращение RayCast3D
+        eRot.Y = camera_pivot.Rotation.Y;                       // Поворачиваем луч вслед за камерой по горизонтали
+        EnemyRayCast.Rotation = eRot;                           // Применяем вращение
 
-        if (Input.IsActionJustPressed("Target Lock") && lockOnEnemy == null && selectedEnemy != null) // Если нажат захват цели, враг ещё не залочен, но под прицелом есть враг
+        _check_current_enemy();                                 // Обновляем selectedEnemy по результату луча
+
+        if (Input.IsActionJustPressed("Target Lock") && lockOnEnemy == null && selectedEnemy != null) // Захват цели: враг под прицелом, ещё не залочен
         {                                                       // Открываем блок if
             lockOnEnemy = selectedEnemy;                        // Запоминаем врага как залоченного
-            lockOnEnemy.Call("_lock_on", true);                 // Вызываем на враге метод _lock_on(true) — враг узнаёт, что его залочили
+            lockOnEnemy.Call("_lock_on", true);                 // Уведомляем врага (_lock_on(true))
         }                                                       // Закрываем блок if
-        else if (Input.IsActionJustPressed("Target Lock") && lockOnEnemy != null) // Иначе: если нажат захват цели и враг уже залочен
+        else if (Input.IsActionJustPressed("Target Lock") && lockOnEnemy != null) // Снятие захвата
         {                                                       // Открываем блок else if
-            lockOnEnemy.Call("_lock_on", false);                // Вызываем на враге _lock_on(false) — снимаем подсветку залоченности
-            lockOnEnemy = null;                                 // Сбрасываем ссылку на залоченного врага
+            lockOnEnemy.Call("_lock_on", false);                // Уведомляем врага (_lock_on(false))
+            lockOnEnemy = null;                                 // Сбрасываем ссылку
         }                                                       // Закрываем блок else if
 
-        if (direction == Vector3.Zero)                          // Если персонаж не движется (направление нулевое)
+        if (direction == Vector3.Zero)                          // Если персонаж стоит на месте
         {                                                       // Открываем блок if
-            if (Input.IsActionJustPressed("Crouch"))            // Если нажата кнопка "Crouch" (присед)
+            if (Input.IsActionJustPressed("Crouch") && !weapon_drawn) // Если нажат Crouch И мы НЕ в боевом режиме (в бою присед заблокирован)
             {                                                   // Открываем вложенный if
-                if (pose == is_stand) pose = is_crouch;         // Если сейчас стоим — переходим в присед
-                else pose = is_stand;          // Иначе (был присед) — возвращаемся в стойку
+                pose = (pose == is_stand) ? is_crouch : is_stand; // Переключаем позу: стоя ↔ присед
             }                                                   // Закрываем вложенный if
-        }                                                       // Закрываем внешний if
+        }                                                       // Закрываем блок if
     }                                                           // Закрываем тело метода _Input
 
-    private void _check_current_enemy()                         // Приватный метод: определяет, на какого врага сейчас наведён прицел
+    private void _check_current_enemy()                         // Определяет, на какого врага наведён прицел
     {                                                           // Открываем тело метода
-        if (lockOnEnemy != null) return;                        // Если враг уже залочен — выходим, менять selectedEnemy не нужно
+        if (lockOnEnemy != null) return;                        // Если враг уже залочен — не трогаем selectedEnemy
 
-        var collider = EnemyRayCast.IsColliding() ? EnemyRayCast.GetCollider() : null; // Получаем объект, в который попал луч, если он вообще во что-то попал, иначе null
+        var collider = EnemyRayCast.IsColliding() ? EnemyRayCast.GetCollider() : null; // Получаем объект под лучом
 
-        if (collider is Node node && node.Name.ToString().Contains("Enemy")) // Если попавший объект — Node и в его имени есть слово "Enemy"
+        if (collider is Node node && node.Name.ToString().Contains("Enemy")) // Если это Node и в имени есть "Enemy"
         {                                                       // Открываем блок if
-            selectedEnemy = collider as Node3D;                 // Приводим collider к Node3D и сохраняем как выбранного врага
-            selectedEnemy?.Call("_selected", true);             // Если selectedEnemy не null — вызываем на нём _selected(true) (подсветка)
+            selectedEnemy = collider as Node3D;                 // Запоминаем как выбранного врага
+            selectedEnemy?.Call("_selected", true);             // Уведомляем врага (_selected(true)) — подсветка
         }                                                       // Закрываем блок if
-        else                                                    // Иначе (луч не попал или попал не во врага)
+        else                                                    // Иначе
         {                                                       // Открываем блок else
-            selectedEnemy?.Call("_selected", false);            // Снимаем подсветку с предыдущего выбранного врага (если он был)
-            selectedEnemy = null;                               // Обнуляем ссылку на выбранного врага
+            selectedEnemy?.Call("_selected", false);            // Снимаем подсветку с предыдущего
+            selectedEnemy = null;                               // Обнуляем ссылку
         }                                                       // Закрываем блок else
-    }                                                           // Закрываем тело метода _check_current_enemy
+    }                                                           // Закрываем тело метода
 
-    private void _handle_lookup(InputEvent @event)              // Приватный метод: вращает камеру от движения мыши (свободный обзор)
+    private void _handle_lookup(InputEvent @event)              // Вращает камеру от движения мыши
     {                                                           // Открываем тело метода
-        if (@event is InputEventMouseMotion mm)                 // Если событие — движение мыши, приводим к InputEventMouseMotion как mm
+        if (@event is InputEventMouseMotion mm)                 // Если это движение мыши
         {                                                       // Открываем блок if
-            var rot = camera_pivot.Rotation;                    // Копируем текущее вращение camera_pivot в локальную переменную
-            rot.Y -= mm.Relative.X * mouse_sensitivity;         // Вращаем по горизонтали: сдвиг мыши по X * чувствительность (минус — чтобы мышь вправо вращала вправо)
-            camera_pivot.Rotation = rot;                        // Применяем вращение по горизонтали к camera_pivot
+            var rot = camera_pivot.Rotation;                    // Копируем вращение
+            rot.Y -= mm.Relative.X * mouse_sensitivity;         // Горизонтальный поворот
+            camera_pivot.Rotation = rot;                        // Применяем
 
-            rot = camera_pivot.Rotation;                        // Снова копируем вращение (уже с обновлённым Y), чтобы поменять X
-            rot.X -= mm.Relative.Y * mouse_sensitivity;         // Вращаем по вертикали: сдвиг мыши по Y * чувствительность (минус — стандартное инвертированное управление)
-            float limitRadians = Mathf.DegToRad(cameraLimitDeg); // Переводим лимит камеры из градусов в радианы (Mathf работает в радианах)
-            rot.X = Mathf.Clamp(rot.X, -limitRadians, limitRadians); // Ограничиваем наклон камеры в пределах ±limitRadians, чтобы не «перевернуть» её
-            camera_pivot.Rotation = rot;                        // Применяем вращение по вертикали к camera_pivot
+            rot = camera_pivot.Rotation;                        // Копируем обновлённое вращение
+            rot.X -= mm.Relative.Y * mouse_sensitivity;         // Вертикальный поворот
+            float limitRadians = Mathf.DegToRad(cameraLimitDeg); // Лимит в радианах
+            rot.X = Mathf.Clamp(rot.X, -limitRadians, limitRadians); // Ограничиваем наклон
+            camera_pivot.Rotation = rot;                        // Применяем
         }                                                       // Закрываем блок if
-    }                                                           // Закрываем тело метода _handle_lookup
+    }                                                           // Закрываем тело метода
 
-    private void _set_ray_cast_selection()                      // Приватный метод: настраивает RayCast3D для поиска врагов
+    private void _set_ray_cast_selection()                      // Настраивает RayCast3D для поиска врагов
     {                                                           // Открываем тело метода
-        EnemyRayCast.AddException(this);                        // Добавляем самого игрока в исключения — луч не будет «попадать» в собственное тело
-        EnemyRayCast.TargetPosition = new Vector3(0, 0, selection_range); // Задаём длину и направление луча: вперёд (по локальной Z) на расстояние selection_range
-    }                                                           // Закрываем тело метода _set_ray_cast_selection
+        EnemyRayCast.AddException(this);                        // Игрок не должен попадать в свой же луч
+        EnemyRayCast.TargetPosition = new Vector3(0, 0, selection_range); // Длина и направление луча
+    }                                                           // Закрываем тело метода
 
-    private void _handle_movement(double delta)                             // Приватный метод: читает ввод и поворачивает модель персонажа в сторону движения
+    private void _handle_movement()                             // Читает ввод и поворачивает модель в сторону движения
     {                                                           // Открываем тело метода
-        var input_dir = Input.GetVector("Move Left", "Move Right", "Move Forward", "Move Backward"); // Получаем 2D-вектор ввода: X — влево/вправо, Y — вперёд/назад
-        direction = (camera_3D.GlobalTransform.Basis * new Vector3(input_dir.X, 0, input_dir.Y)).Normalized(); // Преобразуем ввод в мировое направление относительно камеры и нормализуем (длина = 1)
+        var input_dir = Input.GetVector("Move Left", "Move Right", "Move Forward", "Move Backward"); // 2D-вектор ввода
+        direction = (camera_3D.GlobalTransform.Basis * new Vector3(input_dir.X, 0, input_dir.Y)).Normalized(); // Мировое направление относительно камеры (нормализовано)
 
         if (direction != Vector3.Zero)                          // Если персонаж движется
         {                                                       // Открываем блок if
-            var targetAngle = Mathf.Atan2(direction.X, direction.Z); // Целевой угол поворота модели (без вычитания — CharacterBody3D не вращается)
+            var targetAngle = Mathf.Atan2(direction.X, direction.Z); // Целевой угол поворота модели (БЕЗ вычитания player.Rotation.Y — иначе модель останавливается на половине угла)
             var pRot = player.Rotation;                         // Копируем текущее вращение модели
-            float t = 1.0f - Mathf.Exp(-15.0f * (float)delta); // 15 — скорость поворота (рад/с); delta — вр
             pRot.Y = Mathf.LerpAngle(pRot.Y, targetAngle, 0.1f); // Плавно интерполируем к целевому углу
             player.Rotation = pRot;                             // Применяем
-        }                                                       // Закрываем блок if                                                    // Закрываем блок if
-    }                                                           // Закрываем тело метода _handle_movement
+        }                                                       // Закрываем блок if
+    }                                                           // Закрываем тело метода
 
-    private void _set_lock_on_camera()                          // Приватный метод: удерживает камеру направленной на залоченного врага
+    private void _set_lock_on_camera()                          // Удерживает камеру направленной на залоченного врага
     {                                                           // Открываем тело метода
-        camera_pivot.LookAt(lockOnEnemy.GlobalPosition);        // Поворачиваем camera_pivot так, чтобы он «смотрел» на позицию залоченного врага
-        var rot = camera_pivot.Rotation;                        // Копируем вращение camera_pivot в локальную переменную
-        rot.X = -0.68f;                                         // Фиксируем наклон камеры по вертикали (примерно -39°), чтобы враг был в кадре
-        camera_pivot.Rotation = rot;                            // Применяем обновлённое вращение
-    }                                                           // Закрываем тело метода _set_lock_on_camera
-}                                                               // Закрываем тело класса Player
+        camera_pivot.LookAt(lockOnEnemy.GlobalPosition);        // Поворачиваем camera_pivot к врагу
+        var rot = camera_pivot.Rotation;                        // Копируем вращение
+        rot.X = -0.68f;                                         // Фиксируем наклон (~ -39°), чтобы враг был в кадре
+        camera_pivot.Rotation = rot;                            // Применяем
+    }                                                           // Закрываем тело метода
+
+}                                                               // Закрываем тело класса Player                                                         // Закрываем тело класса Player

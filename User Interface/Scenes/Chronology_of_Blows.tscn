@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ckw7soltoq7ny"]
+
+[ext_resource type="Script" uid="uid://bws8dt8wwpnin" path="res://User Interface/Scripts/ChronologyOfBlows.cs" id="1_nl4fo"]
+
+[node name="Chronology of Blows" type="Label" unique_id=119041720]
+offset_left = -64.0
+offset_top = -3.0
+offset_right = -10.0
+offset_bottom = 20.0
+script = ExtResource("1_nl4fo")

@@ -1,6 +1,6 @@
-using Godot;                                                    // Подключаем пространство имён Godot
+using Godot;                                                    // Доступ к State, Vector3, Mathf
 
-public partial class Idle : State                              // Класс Idle, наследующий State
+public partial class Idle : State                              // Состояние покоя; partial обязателен для C#-скриптов Godot
 {
     public override void _PhysicsProcess(double delta)          // Вызывается каждый физический кадр
     {
@@ -9,17 +9,20 @@ public partial class Idle : State                              // Класс Idl
 
         var ap = player.AnimPlayer;                             // Ссылка на AnimationPlayer
 
-        if (player.pose == Player.is_stand && ap.CurrentAnimation != "Player/Idle") // Стоя, но не играет Idle
+        if (player.weapon_drawn)                                // ВЕТКА 1: боевой режим — проверяем ПЕРВЫМ (иначе «припадок»)
         {
-            ap.Play("Player/Idle", player.player_p.custom_blend); // Запускаем Idle с плавным переходом
+            if (ap.CurrentAnimation != "Player Battle Mode (Fighter)/Battle Idle (Boxing)")
+                ap.Play("Player Battle Mode (Fighter)/Battle Idle (Boxing)", player.player_p.custom_blend);
         }
-        else if (player.pose == Player.is_crouch && ap.CurrentAnimation != "Player/Crouch Idle") // Присед, но не играет Crouch Idle
+        else if (player.pose == Player.is_crouch)               // ВЕТКА 2: присед вне боя
         {
-            ap.Play("Player/Crouch Idle", player.player_p.custom_blend); // Запускаем Crouch Idle
+            if (ap.CurrentAnimation != "Player/Crouch Idle")
+                ap.Play("Player/Crouch Idle", player.player_p.custom_blend);
         }
-        else if (player.pose == Player.is_battle && ap.CurrentAnimation != "Player/Idle Battle Mode") // Боевая стойка, но не играет Idle Battle Mode
+        else                                                    // ВЕТКА 3: стойка вне боя
         {
-            ap.Play("Player/Idle Battle Mode", player.player_p.custom_blend); // Запускаем Idle Battle Mode
+            if (ap.CurrentAnimation != "Player/Idle")
+                ap.Play("Player/Idle", player.player_p.custom_blend);
         }
 
         var v = player.Velocity;                                // Копируем скорость

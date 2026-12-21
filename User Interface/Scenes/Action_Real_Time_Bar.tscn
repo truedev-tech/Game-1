@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://8men8bf5lout"]
+
+[ext_resource type="Script" uid="uid://dow2owqgykju6" path="res://User Interface/Scripts/ActionRealTimeBar.cs" id="1_r6lfc"]
+
+[node name="ActionRealTimeBar" type="ProgressBar" unique_id=1138278470]
+offset_right = 328.0
+offset_bottom = 27.0
+size_flags_vertical = 3
+max_value = 1000.0
+fill_mode = 1
+show_percentage = false
+script = ExtResource("1_r6lfc")

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ca63bpvyv8lil"]
+
+[node name="HealthBar" type="ProgressBar" unique_id=1825931163]
+offset_right = 328.0
+offset_bottom = 27.0
+size_flags_vertical = 3
+max_value = 1000.0
+fill_mode = 1
+show_percentage = false

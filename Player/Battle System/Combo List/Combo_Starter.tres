@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ComboTransition" format=3 uid="uid://duv72bq7ec0g2"]
+
+[ext_resource type="Script" uid="uid://u1rbd4g6v6dm" path="res://Player/Battle System/ComboTransition.cs" id="1_l2jev"]
+[ext_resource type="Resource" uid="uid://caauu21b0u8j6" path="res://Player/Battle System/Combo List/Hook.tres" id="2_c0dga"]
+
+[resource]
+script = ExtResource("1_l2jev")
+input_key = "Attack 1"
+to_attack = ExtResource("2_c0dga")
+metadata/_custom_type_script = "uid://u1rbd4g6v6dm"
