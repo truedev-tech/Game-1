@@ -14,10 +14,10 @@ public partial class Movement : State
         var ap = player.AnimPlayer;
         bool attacking = player.battle_system != null && player.battle_system.IsAttacking;
 
-        if (direction != Vector3.Zero && !attacking)           // Анимацию бега запускаем ТОЛЬКО если не атакуем
+        if (direction != Vector3.Zero && !attacking)
         {
-            if (ap.CurrentAnimation != "Player/Run")
-                ap.Play("Player/Run");
+            if (!ap.IsPlaying() || ap.CurrentAnimation != "Player/Run")
+                ap.Play("Player/Run", 0.0f);
         }
 
         var v = player.Velocity;

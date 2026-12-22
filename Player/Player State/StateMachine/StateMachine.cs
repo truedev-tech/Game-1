@@ -26,7 +26,7 @@ public partial class StateMachine : Node                       // Менедже
             player_interface = GetTree().Root.FindChild("Player_Interface", true, false) as Player_Interface; // Ищем узел Player_Interface в дереве
 
         if (player_interface == null)                           // Если всё ещё null
-            GD.PushError("StateMachine: player_interface не назначен. Назначьте Player_Interface (HUD) в инспекторе."); // Явная ошибка в консоль
+            GD.PushError("StateMachine: player_interface не назначен. Назначьте Player_Interface (HUD) в инспекторе.");
 
         currentState = initialState;                            // Устанавливаем начальное состояние
         ((State)GetChild((int)currentState)).SetActive(true);   // Активируем соответствующий дочерний State-узел
@@ -34,8 +34,11 @@ public partial class StateMachine : Node                       // Менедже
 
     public override void _PhysicsProcess(double delta)          // Вызывается каждый физический кадр
     {                                                           // Открываем тело метода _PhysicsProcess
-        if (body == null) return;                               // Защита: если body не найден — выходим (не падаем)
+        if (body == null) return;                               // Защита: если body не найден — выходим
         if (body.animationPause) return;                        // Если анимация на паузе — состояние не меняем
+
+        var current = (State)GetChild((int)currentState);       // Получаем текущий State-узел
+        if (current.IsLocked) return;                           // Если состояние заблокировано (например, идёт перекат) — не переключаем
 
         if (body.direction != Vector3.Zero)                     // Если персонаж движется
         {                                                       // Открываем блок if
@@ -45,7 +48,11 @@ public partial class StateMachine : Node                       // Менедже
 
                 if (Input.IsActionPressed("Sprint") && player_interface != null && player_interface.stamina != 0) // Зажат бег и есть стамина
                     ChangeState(STATES.Sprint);                 // Переключаем на Sprint
-                if (Input.IsActionPressed("Crouch") && player_interface != null && player_interface.stamina != 0) // Зажат присед/кувырок и есть стамина
+
+                var roll = (Roll)GetChild((int)STATES.Roll);    // Получаем Roll-состояние для проверки кулдауна
+                if (Input.IsActionJustPressed("Crouch")         // Кнопка Crouch только что нажата (а не зажата)
+                    && player_interface != null && player_interface.stamina != 0 // Есть стамина
+                    && roll.CanRoll())                          // Кулдаун прошёл и есть направление
                     ChangeState(STATES.Roll);                   // Переключаем на Roll
             }                                                   // Закрываем вложенный if
             if (body.pose == Player.is_crouch && !body.weapon_drawn) // Если поза «присед» И мы НЕ в бою
@@ -65,4 +72,5 @@ public partial class StateMachine : Node                       // Менедже
         currentState = newState;                                // Обновляем поле currentState
         ((State)GetChild((int)newState)).SetActive(true);       // Активируем новый State-узел
     }                                                           // Закрываем тело метода ChangeState
+
 }                                                               // Закрываем тело класса StateMachine

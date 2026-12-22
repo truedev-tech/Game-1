@@ -1,48 +1,107 @@
-using Godot;                                                    // Подключаем пространство имён Godot — доступ к State, Timer, Vector3 и т.д.
-using System.Threading.Tasks;                                   // Подключаем пространство имён для Task — нужен для async-метода Dodge (аналог await в GDScript)
+using Godot;
 
-public partial class Roll : State                              // Объявляем класс Roll, наследующий State; partial обязателен для C#-скриптов Godot
-{                                                               // Открываем тело класса Roll
-    [Export] public Timer roll_timer;                           // Экспортируемая ссылка на Timer — отсчитывает кулдаун между кувырками; назначается в инспекторе
+public partial class Roll : State
+{
+    [Export] public Timer roll_timer;
+    [Export] public float roll_duration = 0.55f;
+    [Export] public float roll_distance = 3.0f;
+    [Export] public float cancel_window_start = 0.40f;
+    [Export] public float stamina_cost = 25.0f;                 // Разовая трата стамины за перекат
 
-    public override void _PhysicsProcess(double delta)          // Переопределяем _PhysicsProcess — вызывается каждый физический кадр
-    {                                                           // Открываем тело метода _PhysicsProcess
-        bool hasDodgeCooldown = roll_timer.TimeLeft > 0;        // true, если таймер ещё тикает (кулдаун кувырка не прошёл)
-        bool canDodge = !hasDodgeCooldown                       // Кувырок можно начать, если: кулдаун прошёл
-                     && player.direction != Vector3.Zero        // И персонаж движется (кувырок только в движении)
-                     && Input.IsActionPressed("Crouch");        // И зажата кнопка "Crouch" (кувырок по удержанию)
-        float dodgeMultiplier = 1;                              // Множитель скорости: 1 в обычном состоянии, 1.5 во время кувырка
+    private float _roll_timer = 0.0f;
+    private bool _is_rolling = false;
+    private Vector3 _roll_direction;
 
-        if (canDodge)                                           // Если все условия кувырка выполнены
-        {                                                       // Открываем блок if
-            player.dodgeDirection = player.direction;           // Запоминаем направление кувырка — оно зафиксируется на всю длительность анимации
-            _ = Dodge();                                        // Запускаем асинхронный метод Dodge; _ = отбрасываем Task, чтобы не было предупреждения о неиспользованном результате
-        }                                                       // Закрываем блок if
+    public override bool IsLocked => _is_rolling && _roll_timer < cancel_window_start;
 
-        if (player.isDodging)                                   // Если персонаж сейчас в процессе кувырка
-        {                                                       // Открываем блок if
-            player.direction = player.dodgeDirection;           // Принудительно выставляем направление движения = направлению кувырка (нельзя рулить во время кувырка)
-            dodgeMultiplier = 1.5f;                             // Увеличиваем скорость в 1.5 раза на время кувырка
-        }                                                       // Закрываем блок if
+    public override void _Ready()
+    {
+        base._Ready();                                          // Вызываем базовый _Ready (настраивает stateMachine и player)
+        if (roll_timer != null)
+        {
+            roll_timer.OneShot = true;                          // КРИТИЧНО: таймер должен быть одноразовым, иначе цикл
+            roll_timer.Stop();                                  // На всякий случай останавливаем
+        }
+    }
 
-        if (player.direction != Vector3.Zero)                   // Если персонаж движется (направление не нулевое)
-        {                                                       // Открываем блок if
-            var v = player.Velocity;                            // Копируем текущую скорость игрока в локальную переменную
-            v.X = player.direction.X * player.player_p.speed * dodgeMultiplier; // Горизонтальная скорость по X: направление * базовая скорость * множитель кувырка
-            v.Z = player.direction.Z * player.player_p.speed * dodgeMultiplier; // Горизонтальная скорость по Z: направление * базовая скорость * множитель кувырка
-            player.Velocity = v;                                // Применяем изменённую скорость обратно к игроку
-        }                                                       // Закрываем блок if
-    }                                                           // Закрываем тело метода _PhysicsProcess
+    public bool CanRoll()
+    {
+        return roll_timer != null
+            && roll_timer.TimeLeft <= 0
+            && player != null && player.direction != Vector3.Zero;
+    }
 
-    private async Task Dodge()                                  // Приватный асинхронный метод: выполняет сам кувырок (анимацию + переключение флага + запуск таймера)
-    {                                                           // Открываем тело метода Dodge
-        player.isDodging = true;                                // Включаем флаг «персонаж в кувырке» — _PhysicsProcess начнёт фиксировать направление и ускорять движение
-        player.AnimPlayer.Play("Player/Roll", -1.5f, 1.5f);     // Запускаем анимацию кувырка: скорость -1.5 (ускоренно/в обратную сторону — вероятно, для «прокрутки»), масштаб 1.5 (быстрее обычного)
+    public override void Enter()
+    {
+        if (!CanRoll())
+        {
+            _is_rolling = false;
+            return;
+        }
+        StartRoll();
+    }
 
-        await ToSignal(player.AnimPlayer, AnimationPlayer.SignalName.AnimationFinished); // Ждём сигнал AnimationFinished от AnimationPlayer — код ниже выполнится по окончании анимации кувырка
+    private void StartRoll()
+    {
+        _is_rolling = true;
+        _roll_timer = 0.0f;
+        _roll_direction = player.direction.Normalized();
+        player.isDodging = true;
+        player.dodgeDirection = _roll_direction;
 
-        player.isDodging = false;                               // Выключаем флаг «персонаж в кувырке» — управление возвращается игроку
-        player.dodgeDirection = Vector3.Zero;                   // Обнуляем сохранённое направление кувырка (больше не нужно)
-        roll_timer.Start();                                     // Запускаем таймер кулдауна — следующий кувырок станет доступен только после его окончания
-    }                                                           // Закрываем тело метода Dodge
-}                                                               // Закрываем тело класса Roll
+        // Разовая трата стамины через StaminaBar
+        if (stateMachine.player_interface != null
+            && stateMachine.player_interface.stamina_bar != null)
+        {
+            stateMachine.player_interface.stamina_bar.Spend(stamina_cost);
+        }
+
+        player.AnimPlayer.Play("Player/Roll", player.player_p.custom_blend,1.5f);
+        player.AnimPlayer.Seek(0.6, true);
+    }
+
+    public override void _PhysicsProcess(double delta)
+    {
+        float dt = (float)delta;
+
+        if (_is_rolling)
+        {
+            _roll_timer += dt;
+
+            float t = Mathf.Clamp(_roll_timer / roll_duration, 0.0f, 1.0f);
+            float speed = Mathf.Lerp(roll_distance / roll_duration, 0.0f, t);
+            player.Velocity = new Vector3(
+                _roll_direction.X * speed,
+                player.Velocity.Y,
+                _roll_direction.Z * speed);
+
+            if (_roll_timer >= roll_duration)
+                EndRoll();
+        }
+        else
+        {
+            var v = player.Velocity;
+            v.X = Mathf.MoveToward(v.X, 0, player.player_p.speed);
+            v.Z = Mathf.MoveToward(v.Z, 0, player.player_p.speed);
+            player.Velocity = v;
+        }
+    }
+
+    private void EndRoll()
+    {
+        _is_rolling = false;
+        player.isDodging = false;
+        player.dodgeDirection = Vector3.Zero;
+        roll_timer.Start();                                     // Запускает одноразовый кулдаун (OneShot = true)
+    }
+
+    public override void Exit()
+    {
+        if (_is_rolling)
+        {
+            _is_rolling = false;
+            player.isDodging = false;
+            player.dodgeDirection = Vector3.Zero;
+        }
+    }
+}
