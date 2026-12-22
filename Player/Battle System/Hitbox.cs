@@ -15,8 +15,6 @@ public partial class Hitbox : Area3D
     {
         Monitoring = false;
         Position = Vector3.Zero;                                // Гарантируем, что Hitbox в центре родителя
-        if (shape_node != null)
-            shape_node.Position = Vector3.Zero;                 // И CollisionShape3D — тоже в центре Hitbox
     }
 
     public void Enable(AttackData attack, float damage_multiplier = 1.0f)

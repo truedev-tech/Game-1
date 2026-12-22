@@ -27,6 +27,10 @@ project/assembly_name="Game1"
 
 enabled=PackedStringArray("res://addons/mixamo_root_motion_remover/plugin.cfg")
 
+[filesystem]
+
+import/blender/enabled=false
+
 [gui]
 
 common/auto_focus_strategy=1

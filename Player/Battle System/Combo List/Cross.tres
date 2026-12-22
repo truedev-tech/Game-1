@@ -5,5 +5,7 @@
 [resource]
 script = ExtResource("1_036k1")
 anim_name = "Player Battle Mode (Fighter)/Cross (Boxing)"
+action_gain_on_hit = 5.0
 display_name = "Cross"
+hit_offset = Vector3(0, 0, 1)
 metadata/_custom_type_script = "uid://bo3usu1416ivc"

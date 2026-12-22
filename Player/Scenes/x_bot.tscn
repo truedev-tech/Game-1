@@ -898,7 +898,7 @@ script = ExtResource("19_2c3sr")
 shape_node = NodePath("CollisionShape3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HitBox" unique_id=175565813]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.991, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.991, 0.7775936)
 shape = SubResource("CapsuleShape3D_selvf")
 
 [node name="Player Interface" parent="." unique_id=1800123314 node_paths=PackedStringArray("player", "action_gauge") instance=ExtResource("10_lew2p")]

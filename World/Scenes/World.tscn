@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://b1vhabsw7q0hk" path="res://World/Scenes/Place.tscn" id="1_7nauu"]
 [ext_resource type="PackedScene" uid="uid://cx4w7bm13k6l" path="res://Player/Scenes/x_bot.tscn" id="2_1f3d4"]
+[ext_resource type="PackedScene" uid="uid://b0j6mebs4xhi6" path="res://Enemy/Scenes/Enemy(Knight).tscn" id="3_1f3d4"]
 
 [node name="World" type="Node3D" unique_id=1213649772]
 
@@ -10,3 +11,6 @@ transform = Transform3D(20, 0, 0, 0, 0.25, 0, 0, 0, 20, 0, 0, 0)
 
 [node name="X Bot" parent="." unique_id=1733787495 instance=ExtResource("2_1f3d4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17989111, 0)
+
+[node name="Enemy(Knight)" parent="." unique_id=200536219 instance=ExtResource("3_1f3d4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0694897, 0, 2.6585622)
