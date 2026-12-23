@@ -5122,7 +5122,8 @@ height = 1.9194336
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g6vbt"]
 
-[node name="Enemy(Knight)" type="CharacterBody3D" unique_id=200536219 node_paths=PackedStringArray("hit_box", "label_3d") groups=["еnemy"]]
+[node name="Enemy(Knight)" type="CharacterBody3D" unique_id=200536219 node_paths=PackedStringArray("hit_box", "label_3d") groups=["Enemy"]]
+collision_layer = 2
 script = ExtResource("1_615pp")
 hit_box = NodePath("HitBox")
 label_3d = NodePath("Label3D")
@@ -5685,8 +5686,7 @@ shape = SubResource("CapsuleShape3D_yls7m")
 [node name="HitBox" type="Area3D" parent="." unique_id=1697980291]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.4532382)
-collision_layer = 4
-collision_mask = 2
+collision_layer = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HitBox" unique_id=1966427906]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.991, 3.467802)

@@ -10,6 +10,8 @@ public partial class Player : CharacterBody3D                   // Корнев�
 
     [Export] public float selection_range;                      // Дистанция, на которой RayCast «видит» врага
     [Export] public float mouse_sensitivity;                    // Чувствительность мыши
+    [Export] public float gamepad_sensitivity = 2.0f;           // Чувствительность правого стика (градусов в секунду)
+    [Export] public float gamepad_deadzone = 0.2f;              // Мёртвая зона стика
     [Export] public int cameraLimitDeg;                         // Лимит наклона камеры вверх/вниз (градусы)
     [Export] public Node3D camera_pivot;                        // Узел-«шарнир» камеры, вращается от мыши
     [Export] public Camera3D camera_3D;                         // Сама камера
@@ -40,6 +42,7 @@ public partial class Player : CharacterBody3D                   // Корнев�
 
     public override void _PhysicsProcess(double delta)          // Вызывается каждый физический кадр
     {                                                           // Открываем тело метода _PhysicsProcess
+        _handle_gamepad_look(delta);                            // Вращение камеры стиком
         _handle_movement();                                     // Читаем ввод и обновляем направление движения
         MoveAndSlide();                                         // Двигаем тело с учётом коллизий
 
@@ -129,6 +132,25 @@ public partial class Player : CharacterBody3D                   // Корнев�
         }                                                       // Закрываем блок if
     }                                                           // Закрываем тело метода
 
+    private void _handle_gamepad_look(double delta)
+    {
+        Vector2 look_dir = Input.GetVector("Look Left", "Look Right", "Look Up", "Look Down"); // X: влево/вправо, Y: вверх/вниз
+
+        if (look_dir.Length() < gamepad_deadzone) // Если стик в мёртвой зоне — ничего не делаем
+            return;
+
+        // Горизонталь: вращаем camera_pivot по Y
+        var rot = camera_pivot.Rotation;
+        rot.Y -= look_dir.X * gamepad_sensitivity * (float)delta;
+        camera_pivot.Rotation = rot;
+
+        // Вертикаль: вращаем camera_pivot по X с ограничением
+        rot = camera_pivot.Rotation;
+        rot.X -= look_dir.Y * gamepad_sensitivity * (float)delta;
+        float limitRadians = Mathf.DegToRad(cameraLimitDeg);
+        rot.X = Mathf.Clamp(rot.X, -limitRadians, limitRadians);
+        camera_pivot.Rotation = rot;
+    }
     private void _set_ray_cast_selection()                      // Настраивает RayCast3D для поиска врагов
     {                                                           // Открываем тело метода
         if (EnemyRayCast == null) return;                       // Защита: если RayCast не назначен — выходим

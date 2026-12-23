@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cqu8xr8q35mgw"]
 
-[ext_resource type="Script" uid="uid://d3y4yqih4xcxv" path="res://User Interface/Scripts/StaminaBar.cs" id="1_ii703"]
+[ext_resource type="Script" uid="uid://d3y4yqih4xcxv" path="res://User Interface/Scripts/Bars/StaminaBar.cs" id="1_ii703"]
 
 [node name="StaminaBar" type="ProgressBar" unique_id=1614481178]
 offset_right = 328.0

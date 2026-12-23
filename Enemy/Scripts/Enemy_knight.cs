@@ -10,7 +10,7 @@ public partial class Enemy_knight : CharacterBody3D                 // Объя�
 
     public override void _EnterTree()                           // Вызывается при входе узла в дерево (аналог части _init, безопасен для AddToGroup)
     {                                                           // Открываем тело метода _EnterTree
-        AddToGroup("enemy");                                    // Добавляем врага в группу "enemy" — по ней Hitbox и RayCast определяют врагов (в GDScript — "enemy")
+        AddToGroup("Enemy");                                    // Добавляем врага в группу "enemy" — по ней Hitbox и RayCast определяют врагов (в GDScript — "enemy")
     }                                                           // Закрываем тело метода _EnterTree
 
     public override void _Ready()                               // Вызывается один раз при добавлении узла в дерево
@@ -45,5 +45,11 @@ public partial class Enemy_knight : CharacterBody3D                 // Объя�
         label_3d.Modulate = Color.Color8(9,0,0,1);                          // Красный цвет — «враг залочен»
         label_3d.Visible = boolean;                             // Показываем/скрываем Label3D
     }                                                           // Закрываем тело метода lock_on
+
+    public void TakeDamage(float amount)
+    {
+        GD.Print($"[Enemy] {Name} получил {amount} урона");
+        // здесь уменьшение HP
+    }
 
 }                                                               // Закрываем тело класса Enemy

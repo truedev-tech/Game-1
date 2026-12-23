@@ -34,6 +34,7 @@ public partial class ActionRealTimeBar : ProgressBar           // UI-полос�
     private void OnGaugeChanged(float current, float max)       // Обработчик сигнала Changed: шкала изменилась
     {                                                           // Открываем тело метода OnGaugeChanged
         Value = (current / max) * 100.0;                        // Пересчитываем в проценты: (текущее / максимум) * 100 → устанавливаем Value
+        GD.Print($"[ActionRealTimeBar] OnGaugeChanged: current={current}, max={max}, newValue={(current / max) * 100}");
     }                                                           // Закрываем тело метода OnGaugeChanged
 
 }                                                               // Закрываем тело класса ActionRealTimeBar

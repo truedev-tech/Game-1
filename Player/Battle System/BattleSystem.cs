@@ -19,8 +19,7 @@ public partial class BattleSystem : Node                       // Ядро бо�
     {                                                           // Открываем тело метода _Ready
         if (hitbox == null)
         {
-            hitbox = GetNodeOrNull<Hitbox>("Hitbox")
-                     ?? GetParent().GetNodeOrNull<Hitbox>("Hitbox"); // Hitbox теперь sibling (под X Bot)
+            hitbox = GetNodeOrNull<Hitbox>("Hitbox") ?? GetParent().GetNodeOrNull<Hitbox>("Hitbox");
         }
         if (player == null)                                     // Fallback: если player не назначен
         {                                                       // Открываем блок if
@@ -52,6 +51,7 @@ public partial class BattleSystem : Node                       // Ядро бо�
     {                                                           // Открываем тело метода OnHitLanded
         if (_current_attack != null && action_gauge != null)   // Если есть текущая атака И шкала действий
             action_gauge.Add(_current_attack.action_gain_on_hit); // Начисляем шкалу действий (action_gain_on_hit из AttackData)
+        GD.Print($"[BattleSystem] OnHitLanded: enemy={enemy.Name}, dmg={damage}, currentAttack={_current_attack?.display_name}, gain={_current_attack?.action_gain_on_hit}");
     }                                                           // Закрываем тело метода OnHitLanded
 
     public override void _Input(InputEvent @event)              // Вызывается на каждое событие ввода

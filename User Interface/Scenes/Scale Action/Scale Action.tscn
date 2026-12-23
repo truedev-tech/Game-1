@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://b05kq2oqlfq07"]
+
+[ext_resource type="Script" uid="uid://1laq6f4w44rb" path="res://User Interface/Scenes/Scale Action/Scripts/ScaleAction.cs" id="1_0qvf7"]
+[ext_resource type="PackedScene" uid="uid://b1w8ocbjducbq" path="res://User Interface/Scenes/Scale Action/Scene/Scale Action Menu.tscn" id="1_fl5rp"]
+[ext_resource type="PackedScene" uid="uid://bbcbygugk3pht" path="res://User Interface/Scenes/Scale Action/Scene/Scale Action Label.tscn" id="2_0qvf7"]
+
+[node name="Scale Action" type="Panel" unique_id=1838050229 node_paths=PackedStringArray("scale_action_menu", "scale_action_label")]
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -125.0
+offset_right = 150.0
+grow_vertical = 0
+script = ExtResource("1_0qvf7")
+scale_action_menu = NodePath("Scale Action Menu")
+scale_action_label = NodePath("Scale Action Label")
+
+[node name="Scale Action Menu" parent="." unique_id=1349591398 instance=ExtResource("1_fl5rp")]
+visible = false
+layout_mode = 0
+anchors_preset = 0
+anchor_top = 0.0
+anchor_bottom = 0.0
+offset_top = 0.0
+offset_bottom = 124.0
+grow_vertical = 1
+
+[node name="Scale Action Label" parent="." unique_id=1867688141 instance=ExtResource("2_0qvf7")]
+layout_mode = 1

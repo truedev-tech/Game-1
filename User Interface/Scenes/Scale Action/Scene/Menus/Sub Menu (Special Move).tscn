@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bao42p3qhlb58"]
+
+[ext_resource type="Script" uid="uid://dm0duigp1wqad" path="res://User Interface/Scenes/Scale Action/Scripts/Menus/SubMenu_SpecialMove.cs" id="1_x8ofx"]
+
+[node name="Sub Menu (Special Move)" type="BoxContainer" unique_id=858271410 node_paths=PackedStringArray("button")]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -145.0
+offset_top = -37.0
+offset_bottom = 62.0
+grow_horizontal = 0
+grow_vertical = 2
+vertical = true
+script = ExtResource("1_x8ofx")
+button = NodePath("Special Move")
+
+[node name="Special Move" type="Button" parent="." unique_id=769556655]
+custom_minimum_size = Vector2(145, 15)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+focus_neighbor_top = NodePath("../Party")
+focus_neighbor_bottom = NodePath("../Consum")
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+
+[node name="Consum" type="Button" parent="." unique_id=1456752121]
+custom_minimum_size = Vector2(145, 15)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+focus_neighbor_top = NodePath("../Special Move")
+focus_neighbor_bottom = NodePath("../Party")
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+
+[node name="Party" type="Button" parent="." unique_id=62824904]
+custom_minimum_size = Vector2(145, 15)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+focus_neighbor_top = NodePath("../Consum")
+focus_neighbor_bottom = NodePath("../Special Move")
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)

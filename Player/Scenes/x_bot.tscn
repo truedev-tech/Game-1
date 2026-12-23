@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://c1rjf00chvrc5" path="res://Player/Player State/StateMachine/States/Crouch.cs" id="7_jt1ke"]
 [ext_resource type="Script" uid="uid://c1fafvl1ib2ic" path="res://Player/Player State/StateMachine/States/Sprint.cs" id="8_his1l"]
 [ext_resource type="Script" uid="uid://capo7s5yq2o81" path="res://Player/Player State/StateMachine/States/Roll.cs" id="9_xwqjr"]
-[ext_resource type="PackedScene" uid="uid://dubeumvflyo3d" path="res://User Interface/player_interface.tscn" id="10_lew2p"]
+[ext_resource type="PackedScene" uid="uid://dubeumvflyo3d" path="res://User Interface/Scenes/player_interface.tscn" id="10_lew2p"]
 [ext_resource type="Script" uid="uid://qobxdw780n1a" path="res://Player/Battle System/ActionGauge.cs" id="12_his1l"]
 [ext_resource type="Script" uid="uid://bjrqafxel6dkk" path="res://Player/Battle System/BattleSystem.cs" id="13_tkal0"]
 [ext_resource type="Resource" uid="uid://3aj3en234ykf" path="res://Player/Battle System/Combo List/Combo List (Fighter).tres" id="14_tkal0"]
@@ -276,9 +276,9 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jo2oi"]
-
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_selvf"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jo2oi"]
 
 [node name="X Bot" type="CharacterBody3D" unique_id=1733787495 node_paths=PackedStringArray("battle_system", "action_gauge", "camera_pivot", "camera_3D", "player", "AnimPlayer", "EnemyRayCast")]
 script = ExtResource("1_a1xef")
@@ -830,6 +830,17 @@ mesh = SubResource("ArrayMesh_aqbw4")
 skin = SubResource("Skin_msys0")
 skeleton = NodePath("..")
 
+[node name="HitBox" type="Area3D" parent="X Bot" unique_id=582550691 node_paths=PackedStringArray("shape_node")]
+unique_name_in_owner = true
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("19_2c3sr")
+shape_node = NodePath("CollisionShape3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="X Bot/HitBox" unique_id=175565813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.991, 0.7775936)
+shape = SubResource("CapsuleShape3D_selvf")
+
 [node name="CameraRig" type="Node3D" parent="." unique_id=103085896]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.53072, 0)
@@ -847,6 +858,7 @@ shape = SubResource("CapsuleShape3D_jo2oi")
 [node name="EnemyRayCast" type="RayCast3D" parent="." unique_id=2070414973]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9876828, 0)
 target_position = Vector3(0, 0, 20)
+collision_mask = 3
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=336128573]
 libraries/Player = ExtResource("3_gkfch")
@@ -884,22 +896,11 @@ one_shot = true
 script = ExtResource("13_tkal0")
 player = NodePath("..")
 action_gauge = NodePath("ActionGauge")
-hitbox = NodePath("../HitBox")
+hitbox = NodePath("../X Bot/HitBox")
 combo_list = ExtResource("14_tkal0")
 
 [node name="ActionGauge" type="Node" parent="BattleSystem" unique_id=1111811214]
 script = ExtResource("12_his1l")
-
-[node name="HitBox" type="Area3D" parent="." unique_id=582550691 node_paths=PackedStringArray("shape_node")]
-unique_name_in_owner = true
-collision_layer = 4
-collision_mask = 2
-script = ExtResource("19_2c3sr")
-shape_node = NodePath("CollisionShape3D")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBox" unique_id=175565813]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.991, 0.7775936)
-shape = SubResource("CapsuleShape3D_selvf")
 
 [node name="Player Interface" parent="." unique_id=1800123314 node_paths=PackedStringArray("player", "action_gauge") instance=ExtResource("10_lew2p")]
 player = NodePath("..")

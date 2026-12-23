@@ -22,6 +22,7 @@ public partial class ActionGauge : Node                       // Шкала де
         _current = Mathf.Min(_current + amount, max_value);    // Прибавляем, но не превышаем максимум (Min — защита от переполнения)
         if (!Mathf.IsEqualApprox(old, _current))               // Если значение реально изменилось (сравнение float с эпсилоном)
             EmitSignal(SignalName.Changed, _current, max_value); // Эмитим сигнал Changed — UI обновит полосу
+        GD.Print($"[ActionGauge] Add({amount}) — current={_current} → {_current + amount}");
     }                                                           // Закрываем тело метода Add
 
     public bool TrySpend(float amount)                         // Попытаться списать amount (в процентах); возвращает true, если хватило

@@ -58,7 +58,8 @@ public partial class Hitbox : Area3D
             if (body is not Node3D node) continue;
             if (!node.IsInGroup("Enemy")) continue;
             if (_hit_targets.Contains(node)) continue;
-
+            GD.Print($"[Hitbox] active={_active}, monitoring={Monitoring}, overlapping={GetOverlappingBodies().Count}");
+            GD.Print($"[Hitbox] body={body.Name}, groupEnemy={(body is Node n && n.IsInGroup("Enemy"))}");
             _hit_targets.Add(node);
             float final_damage = _current_attack.damage * _damage_multiplier;
             node.Call("TakeDamage", final_damage);

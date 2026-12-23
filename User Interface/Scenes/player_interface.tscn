@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://dubeumvflyo3d"]
+
+[ext_resource type="Script" uid="uid://coddi3gpbybod" path="res://User Interface/Scripts/Player_Interface.cs" id="1_36341"]
+[ext_resource type="PackedScene" uid="uid://ca63bpvyv8lil" path="res://User Interface/Scenes/Bars/Health_bar.tscn" id="2_j2dam"]
+[ext_resource type="PackedScene" uid="uid://cqu8xr8q35mgw" path="res://User Interface/Scenes/Bars/Stamina_Bar.tscn" id="3_r6n75"]
+[ext_resource type="PackedScene" uid="uid://8men8bf5lout" path="res://User Interface/Scenes/Bars/Action_Real_Time_Bar.tscn" id="4_64hki"]
+[ext_resource type="PackedScene" uid="uid://b05kq2oqlfq07" path="res://User Interface/Scenes/Scale Action/Scale Action.tscn" id="5_dltr5"]
+[ext_resource type="PackedScene" uid="uid://ckw7soltoq7ny" path="res://User Interface/Scenes/Combo List/Chronology_of_Blows.tscn" id="6_i2mo2"]
+
+[node name="Player Interface" type="Control" unique_id=1800123314 node_paths=PackedStringArray("stamina_bar")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_36341")
+stamina_bar = NodePath("Bars/StaminaBar")
+
+[node name="Bars" type="BoxContainer" parent="." unique_id=665740119]
+layout_mode = 0
+offset_right = 364.0
+offset_bottom = 77.0
+vertical = true
+
+[node name="HealthBar" parent="Bars" unique_id=1825931163 instance=ExtResource("2_j2dam")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="Bars" unique_id=456341049]
+layout_mode = 2
+
+[node name="StaminaBar" parent="Bars" unique_id=1614481178 instance=ExtResource("3_r6n75")]
+unique_name_in_owner = true
+layout_mode = 2
+fill_mode = 0
+
+[node name="HSeparator2" type="HSeparator" parent="Bars" unique_id=918012520]
+layout_mode = 2
+
+[node name="ActionRealTimeBar" parent="Bars" unique_id=1138278470 instance=ExtResource("4_64hki")]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 100.0
+step = 0.1
+fill_mode = 0
+
+[node name="Scale Action" parent="." unique_id=1838050229 node_paths=PackedStringArray("player_interface") instance=ExtResource("5_dltr5")]
+layout_mode = 1
+player_interface = NodePath("..")
+
+[node name="Combo List" type="PanelContainer" parent="." unique_id=1728428046]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.9652778
+anchor_right = 1.0
+anchor_bottom = 0.061728396
+offset_left = -109.0
+offset_bottom = 109.0
+grow_horizontal = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Combo List" unique_id=2090481430]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Combo List"
+
+[node name="Chronology of Blows" parent="Combo List/Label" unique_id=119041720 instance=ExtResource("6_i2mo2")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 54.0
+offset_bottom = 23.0
+
+[node name="Party List" type="PanelContainer" parent="." unique_id=1578447534]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.9652778
+anchor_top = 0.9382716
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -109.0
+offset_top = -109.0
+grow_horizontal = 0
+grow_vertical = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Party List" unique_id=499713231]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Party List"
