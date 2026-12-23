@@ -17,6 +17,7 @@ public partial class ScaleAction : Panel
                 scale_action_menu.Visible = true;
                 scale_action_label.Visible = false;
                 sam_visible = true;
+                Engine.TimeScale = 0.05;
                 scale_action_menu.main_menu.special_move_button.GrabFocus();
             }
             else
@@ -24,6 +25,7 @@ public partial class ScaleAction : Panel
                 scale_action_menu.Visible = false;
                 scale_action_label.Visible = true;
                 sam_visible = false;
+                Engine.TimeScale = 1.0;
             }
         }
     }
@@ -35,13 +37,20 @@ public partial class ScaleAction : Panel
             scale_action_menu.main_menu.Visible = false;
             scale_action_menu.special_move_sub_menu.button.GrabFocus();
         }
-        if (Input.IsActionPressed("Scale Action Menu Back"))
+        if (Input.IsActionJustPressed("Scale Action Menu Back"))
         {
             if (scale_action_menu.special_move_sub_menu.Visible == true)
             {
                 scale_action_menu.special_move_sub_menu.Visible = false;
                 scale_action_menu.main_menu.Visible = true;
                 scale_action_menu.main_menu.special_move_button.GrabFocus();
+            }
+            else if (scale_action_menu.main_menu.Visible == true)
+            {
+                scale_action_menu.Visible = false;
+                scale_action_label.Visible = true;
+                sam_visible = false;
+                Engine.TimeScale = 1.0;
             }
         }
     }

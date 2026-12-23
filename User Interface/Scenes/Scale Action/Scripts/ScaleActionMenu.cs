@@ -9,6 +9,7 @@ public partial class ScaleActionMenu : BoxContainer
     [Export] public SubMenu_SpecialMove special_move_sub_menu;
     public SubMenu_Consum consum_sub_menu;
     public SubMenu_Party party_sub_menu;
+    [Export] public ScaleAction scaleAction;
     #endregion
 
     public override void _Ready()

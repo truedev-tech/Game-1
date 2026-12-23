@@ -16,7 +16,7 @@ script = ExtResource("1_0qvf7")
 scale_action_menu = NodePath("Scale Action Menu")
 scale_action_label = NodePath("Scale Action Label")
 
-[node name="Scale Action Menu" parent="." unique_id=1349591398 instance=ExtResource("1_fl5rp")]
+[node name="Scale Action Menu" parent="." unique_id=1349591398 node_paths=PackedStringArray("scaleAction") instance=ExtResource("1_fl5rp")]
 visible = false
 layout_mode = 0
 anchors_preset = 0
@@ -25,6 +25,7 @@ anchor_bottom = 0.0
 offset_top = 0.0
 offset_bottom = 124.0
 grow_vertical = 1
+scaleAction = NodePath("..")
 
 [node name="Scale Action Label" parent="." unique_id=1867688141 instance=ExtResource("2_0qvf7")]
 layout_mode = 1

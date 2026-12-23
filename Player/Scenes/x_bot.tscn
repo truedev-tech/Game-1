@@ -830,12 +830,13 @@ mesh = SubResource("ArrayMesh_aqbw4")
 skin = SubResource("Skin_msys0")
 skeleton = NodePath("..")
 
-[node name="HitBox" type="Area3D" parent="X Bot" unique_id=582550691 node_paths=PackedStringArray("shape_node")]
+[node name="HitBox" type="Area3D" parent="X Bot" unique_id=582550691 node_paths=PackedStringArray("shape_node", "battle_system")]
 unique_name_in_owner = true
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("19_2c3sr")
 shape_node = NodePath("CollisionShape3D")
+battle_system = NodePath("../../BattleSystem")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="X Bot/HitBox" unique_id=175565813]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.991, 0.7775936)
@@ -902,6 +903,7 @@ combo_list = ExtResource("14_tkal0")
 [node name="ActionGauge" type="Node" parent="BattleSystem" unique_id=1111811214]
 script = ExtResource("12_his1l")
 
-[node name="Player Interface" parent="." unique_id=1800123314 node_paths=PackedStringArray("player", "action_gauge") instance=ExtResource("10_lew2p")]
+[node name="Player Interface" parent="." unique_id=1800123314 node_paths=PackedStringArray("player", "action_gauge", "battle_system") instance=ExtResource("10_lew2p")]
 player = NodePath("..")
 action_gauge = NodePath("../BattleSystem/ActionGauge")
+battle_system = NodePath("../BattleSystem")

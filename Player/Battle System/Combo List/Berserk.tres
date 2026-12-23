@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SpecialMoveData" format=3 uid="uid://qcdtm6nesb80"]
+
+[ext_resource type="Script" uid="uid://y1wbnh5nw6vb" path="res://Player/Battle System/SpecialMoveData.cs" id="1_yr7f0"]
+
+[resource]
+script = ExtResource("1_yr7f0")
+display_name = "Berserk"
+description = "Урон +50%, защита -50%. 10 сек."
+duration = 60.0
+damage_multiplier = 1.5
+defense_multiplier = 1.5
+metadata/_custom_type_script = "uid://y1wbnh5nw6vb"

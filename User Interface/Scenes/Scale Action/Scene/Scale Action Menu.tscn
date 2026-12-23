@@ -27,8 +27,9 @@ vertical_alignment = 1
 [node name="Main Menu" parent="." unique_id=1403408181 instance=ExtResource("2_x0hii")]
 layout_mode = 2
 
-[node name="Sub Menu (Special Move)" parent="." unique_id=858271410 instance=ExtResource("4_qdi3f")]
+[node name="Sub Menu (Special Move)" parent="." unique_id=858271410 node_paths=PackedStringArray("scaleActionMenu") instance=ExtResource("4_qdi3f")]
 layout_mode = 2
+scaleActionMenu = NodePath("..")
 
 [node name="Sub Menu (Consum)" parent="." unique_id=1514103098 instance=ExtResource("2_c7a6v")]
 layout_mode = 2

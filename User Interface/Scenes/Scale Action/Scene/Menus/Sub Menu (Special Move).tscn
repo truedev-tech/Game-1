@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bao42p3qhlb58"]
 
 [ext_resource type="Script" uid="uid://dm0duigp1wqad" path="res://User Interface/Scenes/Scale Action/Scripts/Menus/SubMenu_SpecialMove.cs" id="1_x8ofx"]
+[ext_resource type="Resource" uid="uid://qcdtm6nesb80" path="res://Player/Battle System/Combo List/Berserk.tres" id="2_h0yig"]
 
 [node name="Sub Menu (Special Move)" type="BoxContainer" unique_id=858271410 node_paths=PackedStringArray("button")]
 visible = false
@@ -18,6 +19,7 @@ grow_vertical = 2
 vertical = true
 script = ExtResource("1_x8ofx")
 button = NodePath("Special Move")
+berserk_data = ExtResource("2_h0yig")
 
 [node name="Special Move" type="Button" parent="." unique_id=769556655]
 custom_minimum_size = Vector2(145, 15)
