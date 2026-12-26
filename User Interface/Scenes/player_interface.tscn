@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b05kq2oqlfq07" path="res://User Interface/Scenes/Scale Action/Scale Action.tscn" id="5_dltr5"]
 [ext_resource type="PackedScene" uid="uid://ckw7soltoq7ny" path="res://User Interface/Scenes/Combo List/Chronology_of_Blows.tscn" id="6_i2mo2"]
 
-[node name="Player Interface" type="Control" unique_id=1800123314 node_paths=PackedStringArray("stamina_bar")]
+[node name="Player Interface" type="Control" unique_id=1800123314 node_paths=PackedStringArray("stamina_bar", "health_bar")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,6 +16,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_36341")
 stamina_bar = NodePath("Bars/StaminaBar")
+health_bar = NodePath("Bars/HealthBar")
 
 [node name="Bars" type="BoxContainer" parent="." unique_id=665740119]
 layout_mode = 0

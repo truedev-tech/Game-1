@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_3s6nd")
 anim_name = "Player Battle Mode (Fighter)/Hook (Boxing)"
+damage = 10.0
 action_gain_on_hit = 5.0
 display_name = "Hook"
 metadata/_custom_type_script = "uid://bo3usu1416ivc"

@@ -8,31 +8,32 @@ public partial class Player : CharacterBody3D                   // Корнев�
     [Export] public BattleSystem battle_system;                 // Ссылка на боевую систему; назначается в инспекторе
     [Export] public ActionGauge action_gauge;                   // Ссылка на шкалу действий; назначается в инспекторе
 
-    [Export] public float selection_range;                      // Дистанция, на которой RayCast «видит» врага
-    [Export] public float mouse_sensitivity;                    // Чувствительность мыши
+    [Export] public float selection_range = -20.0f;             // Дистанция, на которой RayCast «видит» врага
+    [Export] public float mouse_sensitivity = 0.003f;           // Чувствительность мыши
     [Export] public float gamepad_sensitivity = 2.0f;           // Чувствительность правого стика (градусов в секунду)
     [Export] public float gamepad_deadzone = 0.2f;              // Мёртвая зона стика
-    [Export] public int cameraLimitDeg;                         // Лимит наклона камеры вверх/вниз (градусы)
+    [Export] public int cameraLimitDeg = 40;                    // Лимит наклона камеры вверх/вниз (градусы)
     [Export] public Node3D camera_pivot;                        // Узел-«шарнир» камеры, вращается от мыши
     [Export] public Camera3D camera_3D;                         // Сама камера
     [Export] public Node3D player;                              // Визуальная модель персонажа (её вращаем по направлению движения)
     [Export] public AnimationPlayer AnimPlayer;                 // AnimationPlayer — проигрывает анимации
     [Export] public RayCast3D EnemyRayCast;                     // RayCast3D — ищет врагов для target lock
+    [Export] public Player_Interface player_interface;          // Ссылка на UI-интерфейс игрока (HealthBar, stamina); назначается в инспекторе
 
     public Node3D selectedEnemy;                                // Враг под прицелом (подсвечен, но не залочен)
     public Node3D lockOnEnemy;                                  // Враг, на которого залочена камера
+
     public Vector3 direction;                                   // Текущее направление движения (runtime)
+    public Vector3 dodgeDirection;                              // Направление кувырка (фиксируется на время кувырка)
 
     public bool animationPause = false;                         // Флаг «паузы анимации»: если true — StateMachine не меняет состояние
-
     public bool isDodging = false;                              // Флаг «персонаж в кувырке»
-    public Vector3 dodgeDirection;                              // Направление кувырка (фиксируется на время кувырка)
+    public bool IsAlive => player_interface != null && player_interface.hp > 0.0f;
+    public bool weapon_drawn = false;                           // Флаг «оружие в руках»; переключается по "Battle Mode"
 
     public const int is_crouch = 0;                             // Константа-идентификатор позы «присед»
     public const int is_stand = 1;                             // Константа-идентификатор позы «стоя»
-
     public int pose = is_stand;                                 // Текущая поза персонажа (только вне боя: is_stand / is_crouch)
-    public bool weapon_drawn = false;                           // Флаг «оружие в руках»; переключается по "Battle Mode"
 
     public override void _Ready()                               // Вызывается один раз при добавлении узла в дерево
     {                                                           // Открываем тело метода _Ready
@@ -151,6 +152,7 @@ public partial class Player : CharacterBody3D                   // Корнев�
         rot.X = Mathf.Clamp(rot.X, -limitRadians, limitRadians);
         camera_pivot.Rotation = rot;
     }
+
     private void _set_ray_cast_selection()                      // Настраивает RayCast3D для поиска врагов
     {                                                           // Открываем тело метода
         if (EnemyRayCast == null) return;                       // Защита: если RayCast не назначен — выходим
@@ -181,4 +183,24 @@ public partial class Player : CharacterBody3D                   // Корнев�
         camera_pivot.Rotation = rot;                            // Применяем
     }                                                           // Закрываем тело метода
 
+    public void TakeDamage(float amount)
+    {
+        if (!IsAlive) return;                               // Если игрок уже мёртв — не наносим урон
+
+        float defense_mult = battle_system?.DefenseMultiplier ?? 1.0f;
+        float final = amount * defense_mult;
+
+        if (player_interface?.health_bar != null)
+            player_interface.health_bar.Spend(final);
+        else
+            GD.PushError("Player.TakeDamage: health_bar не найден в Player_Interface.");
+
+        GD.Print($"[Player] получил {final} урона (защита x{defense_mult}), HP: {player_interface?.hp:F0}/{player_interface?.max_hp:F0}");
+
+        if (!IsAlive)
+        {
+            // TODO: смерть игрока
+            GD.Print("[Player] Погиб.");
+        }
+    }
 }                                                               // Закрываем тело класса Player
