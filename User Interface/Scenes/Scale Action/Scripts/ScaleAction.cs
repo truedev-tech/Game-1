@@ -31,21 +31,41 @@ public partial class ScaleAction : Panel
     }
     public override void _Input(InputEvent @event)
     {
+        // Открытие подменю SpecialMove (уже есть)
         if (scale_action_menu.main_menu.special_move_button.ButtonPressed)
         {
             scale_action_menu.special_move_sub_menu.Visible = true;
             scale_action_menu.main_menu.Visible = false;
-            scale_action_menu.special_move_sub_menu.button.GrabFocus();
+            if (scale_action_menu.special_move_sub_menu.GetChildCount() > 0)
+                scale_action_menu.special_move_sub_menu.GetChild<Button>(0).GrabFocus();
         }
+
+        // Открытие подменю Consum
+        if (scale_action_menu.main_menu.consum_button.ButtonPressed)
+        {
+            scale_action_menu.consum_sub_menu.Visible = true;
+            scale_action_menu.main_menu.Visible = false;
+            // Фокус на первую кнопку предмета (если список не пуст)
+            if (scale_action_menu.consum_sub_menu.GetChildCount() > 0)
+                scale_action_menu.consum_sub_menu.GetChild<Button>(0).GrabFocus();
+        }
+
+        // Закрытие по "Scale Action Menu Back" (уже есть)
         if (Input.IsActionJustPressed("Scale Action Menu Back"))
         {
-            if (scale_action_menu.special_move_sub_menu.Visible == true)
+            if (scale_action_menu.special_move_sub_menu.Visible)
             {
                 scale_action_menu.special_move_sub_menu.Visible = false;
                 scale_action_menu.main_menu.Visible = true;
-                scale_action_menu.main_menu.special_move_button.GrabFocus();
+                scale_action_menu.main_menu.consum_button.GrabFocus();
             }
-            else if (scale_action_menu.main_menu.Visible == true)
+            else if (scale_action_menu.consum_sub_menu.Visible) // НОВОЕ
+            {
+                scale_action_menu.consum_sub_menu.Visible = false;
+                scale_action_menu.main_menu.Visible = true;
+                scale_action_menu.main_menu.consum_button.GrabFocus();
+            }
+            else if (scale_action_menu.main_menu.Visible)
             {
                 scale_action_menu.Visible = false;
                 scale_action_label.Visible = true;

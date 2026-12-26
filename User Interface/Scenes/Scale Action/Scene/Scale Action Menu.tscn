@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dn0ayvogl32fu" path="res://User Interface/Scenes/Scale Action/Scene/Menus/Sub Menu (Party).tscn" id="3_x0hii"]
 [ext_resource type="PackedScene" uid="uid://bao42p3qhlb58" path="res://User Interface/Scenes/Scale Action/Scene/Menus/Sub Menu (Special Move).tscn" id="4_qdi3f"]
 
-[node name="Scale Action Menu" type="BoxContainer" unique_id=803311411 node_paths=PackedStringArray("main_menu", "special_move_sub_menu")]
+[node name="Scale Action Menu" type="BoxContainer" unique_id=803311411 node_paths=PackedStringArray("main_menu", "special_move_sub_menu", "consum_sub_menu")]
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -17,6 +17,7 @@ vertical = true
 script = ExtResource("1_4y6fi")
 main_menu = NodePath("Main Menu")
 special_move_sub_menu = NodePath("Sub Menu (Special Move)")
+consum_sub_menu = NodePath("Sub Menu (Consum)")
 
 [node name="Label" type="Label" parent="." unique_id=604514517]
 layout_mode = 2
@@ -25,14 +26,16 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Main Menu" parent="." unique_id=1403408181 instance=ExtResource("2_x0hii")]
+visible = false
 layout_mode = 2
 
 [node name="Sub Menu (Special Move)" parent="." unique_id=858271410 node_paths=PackedStringArray("scaleActionMenu") instance=ExtResource("4_qdi3f")]
 layout_mode = 2
 scaleActionMenu = NodePath("..")
 
-[node name="Sub Menu (Consum)" parent="." unique_id=1514103098 instance=ExtResource("2_c7a6v")]
+[node name="Sub Menu (Consum)" parent="." unique_id=1514103098 node_paths=PackedStringArray("scaleActionMenu") instance=ExtResource("2_c7a6v")]
 layout_mode = 2
+scaleActionMenu = NodePath("..")
 
 [node name="Sub Menu (Party)" parent="." unique_id=1530315872 instance=ExtResource("3_x0hii")]
 layout_mode = 2

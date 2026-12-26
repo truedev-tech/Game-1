@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://cediluqa1knq2"]
 
 [ext_resource type="Script" uid="uid://d0m5mdiitlm7p" path="res://User Interface/Scenes/Scale Action/Scripts/Menus/SubMenu_Consum.cs" id="1_tx7kj"]
+[ext_resource type="Script" uid="uid://0tpdi0fewo8f" path="res://Player/Battle System/ConsumableData.cs" id="2_see6o"]
+[ext_resource type="Resource" uid="uid://6e28wx0bpfx4" path="res://Player/Battle System/Consum_List/Posion.tres" id="3_oewkv"]
 
-[node name="Sub Menu (Consum)" type="BoxContainer" unique_id=1514103098 node_paths=PackedStringArray("button")]
+[node name="Sub Menu (Consum)" type="BoxContainer" unique_id=1514103098]
 visible = false
 self_modulate = Color(1, 1, 1, 0)
 anchors_preset = 6
@@ -17,31 +19,4 @@ grow_horizontal = 0
 grow_vertical = 2
 vertical = true
 script = ExtResource("1_tx7kj")
-button = NodePath("Special Move")
-
-[node name="Special Move" type="Button" parent="." unique_id=544482411]
-custom_minimum_size = Vector2(145, 15)
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 4
-focus_neighbor_top = NodePath("../Party")
-focus_neighbor_bottom = NodePath("../Consum")
-theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
-
-[node name="Consum" type="Button" parent="." unique_id=1596005331]
-custom_minimum_size = Vector2(145, 15)
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 4
-focus_neighbor_top = NodePath("../Special Move")
-focus_neighbor_bottom = NodePath("../Party")
-theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
-
-[node name="Party" type="Button" parent="." unique_id=1359225748]
-custom_minimum_size = Vector2(145, 15)
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 4
-focus_neighbor_top = NodePath("../Consum")
-focus_neighbor_bottom = NodePath("../Special Move")
-theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+available_items = Array[ExtResource("2_see6o")]([ExtResource("3_oewkv")])

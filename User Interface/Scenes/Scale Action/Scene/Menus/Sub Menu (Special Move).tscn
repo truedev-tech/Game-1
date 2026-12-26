@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bao42p3qhlb58"]
 
 [ext_resource type="Script" uid="uid://dm0duigp1wqad" path="res://User Interface/Scenes/Scale Action/Scripts/Menus/SubMenu_SpecialMove.cs" id="1_x8ofx"]
-[ext_resource type="Resource" uid="uid://qcdtm6nesb80" path="res://Player/Battle System/Combo List/Berserk.tres" id="2_h0yig"]
+[ext_resource type="Script" uid="uid://y1wbnh5nw6vb" path="res://Player/Battle System/SpecialMoveData.cs" id="2_dadgp"]
+[ext_resource type="Resource" uid="uid://qcdtm6nesb80" path="res://Player/Battle System/Special Move List/Berserk.tres" id="2_h0yig"]
 
 [node name="Sub Menu (Special Move)" type="BoxContainer" unique_id=858271410 node_paths=PackedStringArray("button")]
 visible = false
@@ -18,32 +19,5 @@ grow_horizontal = 0
 grow_vertical = 2
 vertical = true
 script = ExtResource("1_x8ofx")
-button = NodePath("Special Move")
-berserk_data = ExtResource("2_h0yig")
-
-[node name="Special Move" type="Button" parent="." unique_id=769556655]
-custom_minimum_size = Vector2(145, 15)
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 4
-focus_neighbor_top = NodePath("../Party")
-focus_neighbor_bottom = NodePath("../Consum")
-theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
-
-[node name="Consum" type="Button" parent="." unique_id=1456752121]
-custom_minimum_size = Vector2(145, 15)
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 4
-focus_neighbor_top = NodePath("../Special Move")
-focus_neighbor_bottom = NodePath("../Party")
-theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
-
-[node name="Party" type="Button" parent="." unique_id=62824904]
-custom_minimum_size = Vector2(145, 15)
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 4
-focus_neighbor_top = NodePath("../Consum")
-focus_neighbor_bottom = NodePath("../Special Move")
-theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+button = NodePath("")
+available_moves = Array[ExtResource("2_dadgp")]([ExtResource("2_h0yig")])

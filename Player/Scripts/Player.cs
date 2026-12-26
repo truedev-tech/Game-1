@@ -203,4 +203,9 @@ public partial class Player : CharacterBody3D                   // Корнев�
             GD.Print("[Player] Погиб.");
         }
     }
+
+    public void Heal(float amount)
+    {
+        player_interface.health_bar.Value = Mathf.Min(player_interface.health_bar.Value + amount, player_interface.health_bar.MaxValue);
+    }
 }                                                               // Закрываем тело класса Player

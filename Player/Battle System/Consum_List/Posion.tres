@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ConsumableData" format=3 uid="uid://6e28wx0bpfx4"]
+
+[ext_resource type="Script" uid="uid://0tpdi0fewo8f" path="res://Player/Battle System/ConsumableData.cs" id="1_ru6n4"]
+
+[resource]
+script = ExtResource("1_ru6n4")
+display_name = "Posion"
+action_cost = 10.0
+heal_amount = 10.0
+metadata/_custom_type_script = "uid://0tpdi0fewo8f"
