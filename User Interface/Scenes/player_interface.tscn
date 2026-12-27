@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://8men8bf5lout" path="res://User Interface/Scenes/Bars/Action_Real_Time_Bar.tscn" id="4_64hki"]
 [ext_resource type="PackedScene" uid="uid://b05kq2oqlfq07" path="res://User Interface/Scenes/Scale Action/Scale Action.tscn" id="5_dltr5"]
 [ext_resource type="PackedScene" uid="uid://ckw7soltoq7ny" path="res://User Interface/Scenes/Combo List/Chronology_of_Blows.tscn" id="6_i2mo2"]
+[ext_resource type="Script" uid="uid://bws8dt8wwpnin" path="res://User Interface/Scripts/Combo List/ChronologyOfBlows.cs" id="6_j2dam"]
 
 [node name="Player Interface" type="Control" unique_id=1800123314 node_paths=PackedStringArray("stamina_bar", "health_bar")]
 layout_mode = 3
@@ -50,30 +51,6 @@ fill_mode = 0
 layout_mode = 1
 player_interface = NodePath("..")
 
-[node name="Combo List" type="PanelContainer" parent="." unique_id=1728428046]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.9652778
-anchor_right = 1.0
-anchor_bottom = 0.061728396
-offset_left = -109.0
-offset_bottom = 109.0
-grow_horizontal = 0
-metadata/_edit_use_anchors_ = true
-
-[node name="Label" type="Label" parent="Combo List" unique_id=2090481430]
-layout_mode = 2
-size_flags_horizontal = 4
-text = "Combo List"
-
-[node name="Chronology of Blows" parent="Combo List/Label" unique_id=119041720 instance=ExtResource("6_i2mo2")]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 54.0
-offset_bottom = 23.0
-
 [node name="Party List" type="PanelContainer" parent="." unique_id=1578447534]
 layout_mode = 1
 anchors_preset = -1
@@ -91,3 +68,50 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Party List"
+
+[node name="Combo List" type="Control" parent="." unique_id=2030900068 node_paths=PackedStringArray("move_list_label", "complete_moves_label", "player_interface")]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -321.0
+offset_bottom = 153.0
+grow_horizontal = 0
+script = ExtResource("6_j2dam")
+move_list_label = NodePath("Move List/Move List")
+complete_moves_label = NodePath("Complete Moves")
+player_interface = NodePath("..")
+max_history = 3
+
+[node name="Complete Moves" parent="Combo List" unique_id=119041720 instance=ExtResource("6_i2mo2")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 4.0
+offset_top = -11.5
+offset_right = 152.0
+offset_bottom = 11.5
+grow_vertical = 2
+vertical_alignment = 1
+script = null
+
+[node name="Move List" type="PanelContainer" parent="Combo List" unique_id=1728428046]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -169.0
+offset_top = -74.5
+offset_bottom = 74.5
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Move List" type="Label" parent="Combo List/Move List" unique_id=2090481430]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Combo List"

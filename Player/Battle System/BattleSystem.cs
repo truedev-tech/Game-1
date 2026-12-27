@@ -1,4 +1,5 @@
-using Godot;                                                    // Доступ к Node, InputEvent, SignalName и т.д.
+using Godot;
+using System;                                                    // Доступ к Node, InputEvent, SignalName и т.д.
 
 public partial class BattleSystem : Node                       // Ядро боевой системы; partial обязателен для C#-скриптов Godot
 {                                                               // Открываем тело класса BattleSystem
@@ -12,6 +13,11 @@ public partial class BattleSystem : Node                       // Ядро бо�
     private float _charge_timer = 0.0f;                         // Накопленное время зарядки (runtime)
     private bool _is_charging = false;                          // Флаг «идёт зарядка» (runtime)
     private string _pending_input_key = "";                     // Буферизованный ключ ввода (runtime)
+
+    // Сигнал: текущая атака изменилась (для обновления подсказок)
+    public AttackData CurrentAttack => _current_attack;             // Свойство для чтения текущей атаки
+
+    [Signal] public delegate void AttackChangedEventHandler(Variant attack); // Тип параметра — Variant
 
     // ── Special Move (баффы/умения) ─────────────────────────────
     private SpecialMoveData _active_special_move;               // Активное специальное умение (runtime); null = нет активного
@@ -100,6 +106,7 @@ public partial class BattleSystem : Node                       // Ядро бо�
         {                                                       // Открываем блок if
             if (hitbox != null) hitbox.Disable();               // Выключаем hitbox
             _current_attack = null;                             // Сбрасываем текущую атаку — IsAttacking станет false
+            EmitSignal(SignalName.AttackChanged, new Variant()); // Пустой Variant
         }                                                       // Закрываем блок if
     }                                                           // Закрываем тело метода InterruptAttack
 
@@ -153,7 +160,8 @@ public partial class BattleSystem : Node                       // Ядро бо�
                 return;                                         // Если не хватило — выходим
         }                                                       // Закрываем блок if
 
-        _current_attack = attack;                               // Запоминаем текущую атаку
+        _current_attack = attack;
+        EmitSignal(SignalName.AttackChanged, Variant.From(attack));
 
         if (!string.IsNullOrEmpty(attack.anim_name) && player != null && player.AnimPlayer != null) // Если есть анимация
             player.AnimPlayer.Play(attack.anim_name, player.player_p.custom_blend); // Запускаем анимацию
@@ -169,7 +177,12 @@ public partial class BattleSystem : Node                       // Ядро бо�
         {                                                       // Открываем блок if
             if (hitbox != null) hitbox.Disable();               // Выключаем hitbox
             _current_attack = null;                             // Сбрасываем текущую атаку
+            EmitSignal(SignalName.AttackChanged, new Variant()); // Пустой Variant
         }                                                       // Закрываем блок if
     }                                                           // Закрываем тело метода StartAttack
 
+    private void EmitSignal(object attackChanged, AttackData attackData)
+    {
+        throw new NotImplementedException();
+    }
 }                                                               // Закрываем тело класса BattleSystem
