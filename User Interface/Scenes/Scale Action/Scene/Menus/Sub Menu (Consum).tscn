@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cediluqa1knq2"]
 
 [ext_resource type="Script" uid="uid://d0m5mdiitlm7p" path="res://User Interface/Scenes/Scale Action/Scripts/Menus/SubMenu_Consum.cs" id="1_tx7kj"]
-[ext_resource type="Script" uid="uid://0tpdi0fewo8f" path="res://Player/Battle System/ConsumableData.cs" id="2_see6o"]
-[ext_resource type="Resource" uid="uid://6e28wx0bpfx4" path="res://Player/Battle System/Consum_List/Posion.tres" id="3_oewkv"]
+[ext_resource type="Script" uid="uid://0tpdi0fewo8f" path="res://Player/Scripts/Battle System/ConsumableData.cs" id="2_see6o"]
+[ext_resource type="Resource" uid="uid://6e28wx0bpfx4" path="res://Player/Resources/Battle System/Consum_List/Posion.tres" id="3_oewkv"]
 
 [node name="Sub Menu (Consum)" type="BoxContainer" unique_id=1514103098]
 visible = false

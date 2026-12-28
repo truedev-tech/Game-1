@@ -14,7 +14,7 @@ public partial class HealthBar : ProgressBar                  // UI-полоса
             GD.PushError("HealthBar: Player_Interface не найден по пути '../..'."); // Явная ошибка в консоль
             return;                                             // Выходим
         }                                                       // Закрываем блок if
-        Value = player_interface.max_hp;                        // Текущее значение = полное HP (старт с полным здоровьем)
+        Value = player_interface.parameters_p.max_hp;                        // Текущее значение = полное HP (старт с полным здоровьем)
     }                                                           // Закрываем тело метода _Ready
 
     public void Spend(float amount)

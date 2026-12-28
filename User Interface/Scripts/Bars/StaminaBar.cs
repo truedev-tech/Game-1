@@ -7,7 +7,7 @@ public partial class StaminaBar : ProgressBar
     public override void _Ready()
     {
         player_interface = GetNode<Player_Interface>("../..");
-        Value = player_interface.max_stamina;
+        Value = player_interface.parameters_p.max_stamina;
     }
 
     public void Spend(float amount)                             // Разовая трата стамины (вызывается из Roll.StartRoll)
@@ -20,9 +20,9 @@ public partial class StaminaBar : ProgressBar
         player_interface.stamina = (float)Value;
 
         if (Input.IsActionPressed("Sprint"))
-            Value -= 4;
+            Value -= 6.5f;
 
-        if (Value <= player_interface.max_stamina)
+        if (Value <= player_interface.parameters_p.max_stamina)
         {
             if (!Input.IsActionPressed("Sprint")
                 || (!Input.IsActionPressed("Crouch") && player_interface.player.direction != Vector3.Zero))

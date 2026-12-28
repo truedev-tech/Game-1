@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://coddi3gpbybod" path="res://User Interface/Scripts/Player_Interface.cs" id="1_36341"]
 [ext_resource type="PackedScene" uid="uid://ca63bpvyv8lil" path="res://User Interface/Scenes/Bars/Health_bar.tscn" id="2_j2dam"]
+[ext_resource type="Resource" uid="uid://kpf4ta36l7go" path="res://Player/Resources/Parametrs/Player.tres" id="2_r6n75"]
 [ext_resource type="PackedScene" uid="uid://cqu8xr8q35mgw" path="res://User Interface/Scenes/Bars/Stamina_Bar.tscn" id="3_r6n75"]
 [ext_resource type="PackedScene" uid="uid://8men8bf5lout" path="res://User Interface/Scenes/Bars/Action_Real_Time_Bar.tscn" id="4_64hki"]
 [ext_resource type="PackedScene" uid="uid://b05kq2oqlfq07" path="res://User Interface/Scenes/Scale Action/Scale Action.tscn" id="5_dltr5"]
@@ -16,6 +17,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_36341")
+parameters_p = ExtResource("2_r6n75")
 stamina_bar = NodePath("Bars/StaminaBar")
 health_bar = NodePath("Bars/HealthBar")
 
@@ -83,6 +85,11 @@ move_list_label = NodePath("Move List/Move List")
 complete_moves_label = NodePath("Complete Moves")
 player_interface = NodePath("..")
 max_history = 3
+outside_battle_hint = "Ctrl — Battle Mode
+E — Scale Action Menu
+WASD — Move
+Shift — Sprint
+C — Roll"
 
 [node name="Complete Moves" parent="Combo List" unique_id=119041720 instance=ExtResource("6_i2mo2")]
 unique_name_in_owner = true
@@ -115,3 +122,5 @@ grow_vertical = 2
 layout_mode = 2
 size_flags_vertical = 1
 text = "Combo List"
+horizontal_alignment = 1
+vertical_alignment = 1

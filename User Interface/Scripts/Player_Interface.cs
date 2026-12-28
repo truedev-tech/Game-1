@@ -2,8 +2,7 @@ using Godot;
 
 public partial class Player_Interface : Control
 {
-    [Export] public float max_stamina = 1000.0f;
-    [Export] public float max_hp = 200.0f;
+    [Export] public Parameters_P parameters_p;
     public float stamina = 0.0f;
     public float hp = 0.0f;
     [Export] public Player player;

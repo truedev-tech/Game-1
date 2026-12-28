@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://du4uo2nccho7v"]
 
-[ext_resource type="Script" uid="uid://bo3usu1416ivc" path="res://Player/Battle System/AttackData.cs" id="1_036k1"]
+[ext_resource type="Script" uid="uid://bo3usu1416ivc" path="res://Player/Scripts/Battle System/AttackData.cs" id="1_kqovc"]
 
 [resource]
-script = ExtResource("1_036k1")
+script = ExtResource("1_kqovc")
 anim_name = "Player Battle Mode (Fighter)/Cross (Boxing)"
 damage = 15.0
 action_gain_on_hit = 10.0

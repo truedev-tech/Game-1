@@ -195,7 +195,7 @@ public partial class Player : CharacterBody3D                   // Корнев�
         else
             GD.PushError("Player.TakeDamage: health_bar не найден в Player_Interface.");
 
-        GD.Print($"[Player] получил {final} урона (защита x{defense_mult}), HP: {player_interface?.hp:F0}/{player_interface?.max_hp:F0}");
+        GD.Print($"[Player] получил {final} урона (защита x{defense_mult}), HP: {player_interface?.hp:F0}/{player_interface?.parameters_p.max_hp:F0}");
 
         if (!IsAlive)
         {

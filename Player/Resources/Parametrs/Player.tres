@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Parameters_P" format=3 uid="uid://kpf4ta36l7go"]
+
+[ext_resource type="Script" uid="uid://dt1dgitrqd0g4" path="res://Player/Scripts/Parametrs/Parameters_P.cs" id="1_c2yb7"]
+
+[resource]
+script = ExtResource("1_c2yb7")
+speed = 2.5
+spint_coeffidient = 2.0
+dodge_magnitude = 30.0
+max_stamina = 100.0
+max_hp = 100.0
+custom_blend = 0.2
+metadata/_custom_type_script = "uid://dt1dgitrqd0g4"

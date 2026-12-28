@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://cx4w7bm13k6l"]
 
 [ext_resource type="Script" uid="uid://bl22dqrusbk5j" path="res://Player/Scripts/Player.cs" id="1_a1xef"]
-[ext_resource type="Script" uid="uid://dt1dgitrqd0g4" path="res://Player/Parametrs/Parameters_P.cs" id="2_y86ms"]
+[ext_resource type="Resource" uid="uid://kpf4ta36l7go" path="res://Player/Resources/Parametrs/Player.tres" id="2_ic6hn"]
 [ext_resource type="AnimationLibrary" uid="uid://nrf3p6w5lmkt" path="res://Player/Animation/Name Library/Player.res" id="3_gkfch"]
 [ext_resource type="Script" uid="uid://bohowpl154jm6" path="res://Player/Player State/StateMachine/StateMachine.cs" id="4_b6iku"]
 [ext_resource type="AnimationLibrary" uid="uid://cl4rnwlfyjlfp" path="res://Player/Animation/Name Library/Player Battle Mode (Fighter).res" id="4_ic6hn"]
@@ -11,18 +11,10 @@
 [ext_resource type="Script" uid="uid://c1fafvl1ib2ic" path="res://Player/Player State/StateMachine/States/Sprint.cs" id="8_his1l"]
 [ext_resource type="Script" uid="uid://capo7s5yq2o81" path="res://Player/Player State/StateMachine/States/Roll.cs" id="9_xwqjr"]
 [ext_resource type="PackedScene" uid="uid://dubeumvflyo3d" path="res://User Interface/Scenes/player_interface.tscn" id="10_lew2p"]
-[ext_resource type="Script" uid="uid://qobxdw780n1a" path="res://Player/Battle System/ActionGauge.cs" id="12_his1l"]
-[ext_resource type="Script" uid="uid://bjrqafxel6dkk" path="res://Player/Battle System/BattleSystem.cs" id="13_tkal0"]
-[ext_resource type="Resource" uid="uid://3aj3en234ykf" path="res://Player/Battle System/Combo List/Combo List (Fighter).tres" id="14_tkal0"]
-[ext_resource type="Script" uid="uid://l86vuyo876mm" path="res://Player/Battle System/Hitbox.cs" id="19_2c3sr"]
-
-[sub_resource type="Resource" id="Resource_wohna"]
-script = ExtResource("2_y86ms")
-custom_blend = 0.2
-speed = 2.5
-spint_coeffidient = 2.0
-dodge_magnitude = 30.0
-metadata/_custom_type_script = "uid://dt1dgitrqd0g4"
+[ext_resource type="Script" uid="uid://qobxdw780n1a" path="res://Player/Scripts/Battle System/ActionGauge.cs" id="12_his1l"]
+[ext_resource type="Script" uid="uid://bjrqafxel6dkk" path="res://Player/Scripts/Battle System/BattleSystem.cs" id="13_tkal0"]
+[ext_resource type="Resource" uid="uid://3aj3en234ykf" path="res://Player/Resources/Battle System/Combo List/Combo List (Fighter).tres" id="14_tkal0"]
+[ext_resource type="Script" uid="uid://l86vuyo876mm" path="res://Player/Scripts/Battle System/Hitbox.cs" id="19_2c3sr"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v3agu"]
 resource_name = "Beta_Joints_MAT1"
@@ -283,7 +275,7 @@ size = Vector3(0.876709, 0.3001826, 0.4399414)
 
 [node name="X Bot" type="CharacterBody3D" unique_id=1733787495 node_paths=PackedStringArray("battle_system", "action_gauge", "camera_pivot", "camera_3D", "player", "AnimPlayer", "EnemyRayCast", "player_interface") groups=["Player"]]
 script = ExtResource("1_a1xef")
-player_p = SubResource("Resource_wohna")
+player_p = ExtResource("2_ic6hn")
 battle_system = NodePath("BattleSystem")
 action_gauge = NodePath("BattleSystem/ActionGauge")
 camera_pivot = NodePath("CameraRig")

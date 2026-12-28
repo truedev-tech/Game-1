@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="SpecialMoveData" format=3 uid="uid://qcdtm6nesb80"]
 
-[ext_resource type="Script" uid="uid://y1wbnh5nw6vb" path="res://Player/Battle System/SpecialMoveData.cs" id="1_yr7f0"]
+[ext_resource type="Script" uid="uid://y1wbnh5nw6vb" path="res://Player/Scripts/Battle System/SpecialMoveData.cs" id="1_yr7f0"]
 
 [resource]
 script = ExtResource("1_yr7f0")
