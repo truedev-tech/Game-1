@@ -3,7 +3,7 @@ using Godot;                                                    // Доступ 
 public partial class Player : CharacterBody3D                   // Корневой контроллер персонажа; partial обязателен для C#-скриптов Godot
 {                                                               // Открываем тело класса Player
 
-    [Export] public Parameters_P player_p;                      // Ссылка на ресурс с параметрами игрока; назначается в инспекторе
+    [Export] public CharacterStats stats;                      // Ссылка на ресурс с параметрами игрока; назначается в инспекторе
 
     [Export] public BattleSystem battle_system;                 // Ссылка на боевую систему; назначается в инспекторе
     [Export] public ActionGauge action_gauge;                   // Ссылка на шкалу действий; назначается в инспекторе
@@ -195,7 +195,7 @@ public partial class Player : CharacterBody3D                   // Корнев�
         else
             GD.PushError("Player.TakeDamage: health_bar не найден в Player_Interface.");
 
-        GD.Print($"[Player] получил {final} урона (защита x{defense_mult}), HP: {player_interface?.hp:F0}/{player_interface?.parameters_p.max_hp:F0}");
+        GD.Print($"[Player] получил {final} урона (защита x{defense_mult}), HP: {player_interface?.hp:F0}/{player_interface?.stats.MaxHP:F0}");
 
         if (!IsAlive)
         {

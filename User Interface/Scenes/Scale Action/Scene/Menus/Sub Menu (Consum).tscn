@@ -5,8 +5,8 @@
 [ext_resource type="Resource" uid="uid://6e28wx0bpfx4" path="res://Player/Resources/Battle System/Consum_List/Posion.tres" id="3_oewkv"]
 
 [node name="Sub Menu (Consum)" type="BoxContainer" unique_id=1514103098]
-visible = false
 self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(150, 140)
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5

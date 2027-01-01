@@ -56,7 +56,7 @@ public partial class Roll : State
             stateMachine.player_interface.stamina_bar.Spend(stamina_cost);
         }
 
-        player.AnimPlayer.Play("Player/Roll", player.player_p.custom_blend,1.5f);
+        player.AnimPlayer.Play("Player/Roll", player.stats.custom_blend,1.5f);
         player.AnimPlayer.Seek(0.6, true);
     }
 
@@ -81,8 +81,8 @@ public partial class Roll : State
         else
         {
             var v = player.Velocity;
-            v.X = Mathf.MoveToward(v.X, 0, player.player_p.speed);
-            v.Z = Mathf.MoveToward(v.Z, 0, player.player_p.speed);
+            v.X = Mathf.MoveToward(v.X, 0, player.stats.base_speed);
+            v.Z = Mathf.MoveToward(v.Z, 0, player.stats.base_speed);
             player.Velocity = v;
         }
     }

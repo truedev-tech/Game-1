@@ -1,47 +1,68 @@
 [gd_scene format=3 uid="uid://dn0ayvogl32fu"]
 
 [ext_resource type="Script" uid="uid://bshavdikgitrj" path="res://User Interface/Scenes/Scale Action/Scripts/Menus/SubMenu_Party.cs" id="1_nvb1t"]
+[ext_resource type="Script" uid="uid://dvm20qypgxmjt" path="res://User Interface/Scenes/Scale Action/Scripts/Menus/SubMenu_Party/SubMenu_PartyAction.cs" id="2_if8vj"]
+[ext_resource type="Script" uid="uid://wdv3ow1f4663" path="res://User Interface/Scenes/Scale Action/Scripts/Menus/SubMenu_Party/SubMenu_PartySpecialMoves.cs" id="3_47mue"]
+[ext_resource type="Script" uid="uid://cgwl0pog6rrym" path="res://User Interface/Scenes/Scale Action/Scripts/Menus/SubMenu_Party/SubMenu_PartyTargets.cs" id="4_ac0ld"]
 
-[node name="Sub Menu (Party)" type="BoxContainer" unique_id=1530315872 node_paths=PackedStringArray("button")]
-visible = false
+[node name="Sub Menu (Party)" type="BoxContainer" unique_id=1530315872 node_paths=PackedStringArray("list_container", "party_action_menu", "available_companions")]
 self_modulate = Color(1, 1, 1, 0)
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -145.0
-offset_top = -37.0
-offset_bottom = 62.0
+offset_left = -150.0
+offset_top = -57.5
+offset_bottom = 82.5
 grow_horizontal = 0
 grow_vertical = 2
 vertical = true
 script = ExtResource("1_nvb1t")
-button = NodePath("Special Move")
+list_container = NodePath("List Container")
+party_action_menu = NodePath("SubMenu_PartyAction")
+available_companions = [null]
 
-[node name="Special Move" type="Button" parent="." unique_id=12375209]
-custom_minimum_size = Vector2(145, 15)
+[node name="List Container" type="VBoxContainer" parent="." unique_id=98053438]
+custom_minimum_size = Vector2(150, 140)
 layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 4
-focus_neighbor_top = NodePath("../Party")
-focus_neighbor_bottom = NodePath("../Consum")
-theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 
-[node name="Consum" type="Button" parent="." unique_id=1933666672]
-custom_minimum_size = Vector2(145, 15)
+[node name="SubMenu_PartyAction" type="VBoxContainer" parent="." unique_id=3574286 node_paths=PackedStringArray("companion_name_label", "auto_button", "special_moves_button", "attack_priority_button", "special_moves_menu", "targets_menu")]
+visible = false
+custom_minimum_size = Vector2(150, 140)
 layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 4
-focus_neighbor_top = NodePath("../Special Move")
-focus_neighbor_bottom = NodePath("../Party")
-theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+script = ExtResource("2_if8vj")
+companion_name_label = NodePath("CompanionNameLabel")
+auto_button = NodePath("AutoButton")
+special_moves_button = NodePath("SpecialMovesButton")
+attack_priority_button = NodePath("AttackPriorityButton")
+special_moves_menu = NodePath("../SubMenu_PartySpecialMoves")
+targets_menu = NodePath("../SubMenu_PartyTargets")
 
-[node name="Party" type="Button" parent="." unique_id=1729647894]
-custom_minimum_size = Vector2(145, 15)
+[node name="CompanionNameLabel" type="Label" parent="SubMenu_PartyAction" unique_id=928000467]
 layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 4
-focus_neighbor_top = NodePath("../Consum")
-focus_neighbor_bottom = NodePath("../Special Move")
-theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+
+[node name="AutoButton" type="Button" parent="SubMenu_PartyAction" unique_id=1103682950]
+layout_mode = 2
+text = "Auto"
+
+[node name="SpecialMovesButton" type="Button" parent="SubMenu_PartyAction" unique_id=1498610858]
+layout_mode = 2
+text = "SpecialMoves"
+
+[node name="AttackPriorityButton" type="Button" parent="SubMenu_PartyAction" unique_id=1663190893]
+layout_mode = 2
+text = "AttackPriority"
+
+[node name="SubMenu_PartySpecialMoves" type="VBoxContainer" parent="." unique_id=1302738613]
+visible = false
+custom_minimum_size = Vector2(150, 140)
+layout_mode = 2
+script = ExtResource("3_47mue")
+
+[node name="SubMenu_PartyTargets" type="VBoxContainer" parent="." unique_id=1661804608]
+visible = false
+custom_minimum_size = Vector2(150, 140)
+layout_mode = 2
+script = ExtResource("4_ac0ld")
+min_distance = 0.5

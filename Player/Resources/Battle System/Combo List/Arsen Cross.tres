@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://bgl5i5st3ea8b"]
+
+[ext_resource type="Script" uid="uid://bo3usu1416ivc" path="res://Player/Scripts/Battle System/AttackData.cs" id="1_51ubl"]
+
+[resource]
+script = ExtResource("1_51ubl")
+anim_name = "Friend1/Cross (Boxing)"
+damage = 15.0
+action_gain_on_hit = 10.0
+is_starter = false
+display_name = "Cross"
+hit_offset = Vector3(0, 0, 1)
+metadata/_custom_type_script = "uid://bo3usu1416ivc"

@@ -4,9 +4,10 @@
 [ext_resource type="Script" uid="uid://y1wbnh5nw6vb" path="res://Player/Scripts/Battle System/SpecialMoveData.cs" id="2_dadgp"]
 [ext_resource type="Resource" uid="uid://qcdtm6nesb80" path="res://Player/Resources/Battle System/Special Move List/Berserk.tres" id="2_h0yig"]
 
-[node name="Sub Menu (Special Move)" type="BoxContainer" unique_id=858271410 node_paths=PackedStringArray("button")]
+[node name="Sub Menu (Special Move)" type="BoxContainer" unique_id=858271410]
 visible = false
 self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(150, 140)
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
@@ -19,5 +20,4 @@ grow_horizontal = 0
 grow_vertical = 2
 vertical = true
 script = ExtResource("1_x8ofx")
-button = NodePath("")
 available_moves = Array[ExtResource("2_dadgp")]([ExtResource("2_h0yig")])

@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://cjq44872kovaq"]
+
+[ext_resource type="Script" uid="uid://bvdgp23kwu5bp" path="res://User Interface/Scripts/PartyMemberUI.cs" id="1_lh5m8"]
+[ext_resource type="PackedScene" uid="uid://ca63bpvyv8lil" path="res://User Interface/Scenes/Bars/Health_bar.tscn" id="2_yojg3"]
+[ext_resource type="PackedScene" uid="uid://cqu8xr8q35mgw" path="res://User Interface/Scenes/Bars/Stamina_Bar.tscn" id="3_rpbem"]
+[ext_resource type="PackedScene" uid="uid://8men8bf5lout" path="res://User Interface/Scenes/Bars/Action_Real_Time_Bar.tscn" id="4_hed1d"]
+
+[node name="Party List" type="Control" unique_id=1756106281 node_paths=PackedStringArray("name_label", "hp_bar", "stamina_bar", "action_bar")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lh5m8")
+name_label = NodePath("Container/Panel2/Panel/Label")
+hp_bar = NodePath("Container/Panel2/Panel/VBoxContainer/HealthBar")
+stamina_bar = NodePath("Container/Panel2/Panel/VBoxContainer/StaminaBar")
+action_bar = NodePath("Container/Panel2/Panel/VBoxContainer/ActionRealTimeBar")
+
+[node name="Container" type="VBoxContainer" parent="." unique_id=411647557]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -140.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Panel2" type="Panel" parent="Container" unique_id=1300958402]
+custom_minimum_size = Vector2(150, 140)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+
+[node name="Panel" type="Panel" parent="Container/Panel2" unique_id=1401918439]
+custom_minimum_size = Vector2(150, 46.6)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -150.0
+offset_bottom = 47.0
+grow_horizontal = 0
+
+[node name="Label" type="Label" parent="Container/Panel2/Panel" unique_id=557986558]
+layout_mode = 0
+offset_left = 100.0
+offset_right = 150.0
+offset_bottom = 46.6
+text = "Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Container/Panel2/Panel" unique_id=54761625]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 46.6
+theme_override_constants/separation = 1
+
+[node name="HealthBar" parent="Container/Panel2/Panel/VBoxContainer" unique_id=1825931163 instance=ExtResource("2_yojg3")]
+layout_mode = 2
+script = null
+
+[node name="StaminaBar" parent="Container/Panel2/Panel/VBoxContainer" unique_id=1614481178 instance=ExtResource("3_rpbem")]
+layout_mode = 2
+script = null
+
+[node name="ActionRealTimeBar" parent="Container/Panel2/Panel/VBoxContainer" unique_id=1138278470 instance=ExtResource("4_hed1d")]
+layout_mode = 2
+max_value = 100.0
+step = 0.1
+script = null

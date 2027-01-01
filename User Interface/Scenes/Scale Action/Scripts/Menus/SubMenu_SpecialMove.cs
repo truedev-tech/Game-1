@@ -71,4 +71,11 @@ public partial class SubMenu_SpecialMove : BoxContainer
 
         RebuildSMList();                                      // Перестраиваем список — обновляем текст кнопок (и disabled, если предмет закончился)
     }                                                           // Закрываем тело метода OnItemPressed
+
+    public void Open()
+    {
+        Visible = true;
+        if (_move_buttons != null)
+            _move_buttons[0].GrabFocus(); // или первая кнопка в вашем списке
+    }
 }

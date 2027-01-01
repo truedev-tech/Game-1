@@ -90,7 +90,7 @@ public partial class BattleSystem : Node                       // Ядро бо�
         }                                                       // Закрываем блок if
 
         if (!string.IsNullOrEmpty(move.anim_name) && player != null && player.AnimPlayer != null) // Если у умения есть анимация
-            player.AnimPlayer.Play(move.anim_name, player.player_p.custom_blend); // Запускаем анимацию
+            player.AnimPlayer.Play(move.anim_name, player.stats.custom_blend); // Запускаем анимацию
 
         GD.Print($"[BattleSystem] Активирован '{move.display_name}': урон x{move.damage_multiplier}, защита x{move.defense_multiplier}, {move.duration} сек");
 
@@ -164,7 +164,7 @@ public partial class BattleSystem : Node                       // Ядро бо�
         EmitSignal(SignalName.AttackChanged, Variant.From(attack));
 
         if (!string.IsNullOrEmpty(attack.anim_name) && player != null && player.AnimPlayer != null) // Если есть анимация
-            player.AnimPlayer.Play(attack.anim_name, player.player_p.custom_blend); // Запускаем анимацию
+            player.AnimPlayer.Play(attack.anim_name, player.stats.custom_blend); // Запускаем анимацию
 
         float multiplier = Mathf.Lerp(1.0f, attack.charge_damage_scale, charge_ratio); // Множитель урона от зарядки
         if (hitbox != null)                                     // Если hitbox найден

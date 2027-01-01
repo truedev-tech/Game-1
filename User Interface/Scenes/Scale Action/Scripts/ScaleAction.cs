@@ -1,77 +1,63 @@
 using Godot;
-using System;
 
 public partial class ScaleAction : Panel
 {
+    [Export] public ScaleActionMenu scale_action_menu;          // Контейнер меню
+    [Export] public Control scale_action_label;                 // Подсказка «E — Scale Action»
     [Export] public Player_Interface player_interface;
-    [Export] public ScaleActionMenu scale_action_menu;
-    [Export] public Panel scale_action_label;
+    private bool _is_open = false;                              // Открыто ли меню
+    private float _saved_time_scale = 1.0f;                     // Предыдущий TimeScale
 
-    private bool sam_visible = false;
+    public override void _Ready()
+    {
+        if (scale_action_menu != null) scale_action_menu.Visible = false;
+        if (scale_action_label != null) scale_action_label.Visible = true;
+    }
+
     public override void _Process(double delta)
     {
-        if (Input.IsActionJustPressed("Scale Action Menu"))
+        if (Input.IsActionJustPressed("Scale Action Menu"))     // E — открыть/закрыть
         {
-            if (sam_visible == false)
-            {
-                scale_action_menu.Visible = true;
-                scale_action_label.Visible = false;
-                sam_visible = true;
-                Engine.TimeScale = 0.05;
-                scale_action_menu.main_menu.special_move_button.GrabFocus();
-            }
-            else
-            {
-                scale_action_menu.Visible = false;
-                scale_action_label.Visible = true;
-                sam_visible = false;
-                Engine.TimeScale = 1.0;
-            }
+            if (_is_open) CloseMenu();
+            else OpenMenu();
         }
     }
+
+    private void OpenMenu()
+    {
+        if (_is_open) return;
+        _is_open = true;
+
+        if (scale_action_label != null) scale_action_label.Visible = false;
+        if (scale_action_menu != null)
+        {
+            scale_action_menu.Visible = true;
+            scale_action_menu.OpenMain();                       // ScaleActionMenu сам покажет MainMenu
+        }
+
+        _saved_time_scale = (float)Engine.TimeScale;
+        Engine.TimeScale = 0.0;                                 // Остановка времени
+    }
+
+    public void CloseMenu()                                     // Публичный — можно вызвать из ScaleActionMenu
+    {
+        if (!_is_open) return;
+        _is_open = false;
+
+        if (scale_action_menu != null) scale_action_menu.Visible = false;
+        if (scale_action_label != null) scale_action_label.Visible = true;
+        Engine.TimeScale = _saved_time_scale > 0.0f ? _saved_time_scale : 1.0f;
+    }
+
     public override void _Input(InputEvent @event)
     {
-        // Открытие подменю SpecialMove (уже есть)
-        if (scale_action_menu.main_menu.special_move_button.ButtonPressed)
-        {
-            scale_action_menu.special_move_sub_menu.Visible = true;
-            scale_action_menu.main_menu.Visible = false;
-            if (scale_action_menu.special_move_sub_menu.GetChildCount() > 0)
-                scale_action_menu.special_move_sub_menu.GetChild<Button>(0).GrabFocus();
-        }
+        if (!_is_open) return;
 
-        // Открытие подменю Consum
-        if (scale_action_menu.main_menu.consum_button.ButtonPressed)
+        if (Input.IsActionJustPressed("Scale Action Menu Back")) // F — «назад»
         {
-            scale_action_menu.consum_sub_menu.Visible = true;
-            scale_action_menu.main_menu.Visible = false;
-            // Фокус на первую кнопку предмета (если список не пуст)
-            if (scale_action_menu.consum_sub_menu.GetChildCount() > 0)
-                scale_action_menu.consum_sub_menu.GetChild<Button>(0).GrabFocus();
-        }
-
-        // Закрытие по "Scale Action Menu Back" (уже есть)
-        if (Input.IsActionJustPressed("Scale Action Menu Back"))
-        {
-            if (scale_action_menu.special_move_sub_menu.Visible)
-            {
-                scale_action_menu.special_move_sub_menu.Visible = false;
-                scale_action_menu.main_menu.Visible = true;
-                scale_action_menu.main_menu.consum_button.GrabFocus();
-            }
-            else if (scale_action_menu.consum_sub_menu.Visible) // НОВОЕ
-            {
-                scale_action_menu.consum_sub_menu.Visible = false;
-                scale_action_menu.main_menu.Visible = true;
-                scale_action_menu.main_menu.consum_button.GrabFocus();
-            }
-            else if (scale_action_menu.main_menu.Visible)
-            {
-                scale_action_menu.Visible = false;
-                scale_action_label.Visible = true;
-                sam_visible = false;
-                Engine.TimeScale = 1.0;
-            }
+            bool handled = scale_action_menu != null && scale_action_menu.HandleBack();
+            if (!handled)
+                CloseMenu();                                    // Уже на MainMenu — закрываем всё меню
         }
     }
 }

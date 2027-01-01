@@ -21,8 +21,8 @@ public partial class Movement : State
         }
 
         var v = player.Velocity;
-        v.X = direction.X * player.player_p.speed;              // Скорость движения оставляем — персонаж может двигаться во время атаки
-        v.Z = direction.Z * player.player_p.speed;
+        v.X = direction.X * player.stats.base_speed;              // Скорость движения оставляем — персонаж может двигаться во время атаки
+        v.Z = direction.Z * player.stats.base_speed;
         player.Velocity = v;
     }
 }

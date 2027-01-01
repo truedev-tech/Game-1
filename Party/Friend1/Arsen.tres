@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CharacterStats" format=3 uid="uid://dykjrku2nplup"]
+
+[ext_resource type="Script" uid="uid://3xfw8tjjril0" path="res://Stats Template/CharacterStats.cs" id="1_fo2pi"]
+
+[resource]
+script = ExtResource("1_fo2pi")
+race = 4
+level = 65
+rank = "S"
+base_speed = 2.5
+metadata/_custom_type_script = "uid://3xfw8tjjril0"

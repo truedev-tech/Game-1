@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CharacterStats" format=3 uid="uid://6cpku1s1e0ss"]
+
+[ext_resource type="Script" uid="uid://3xfw8tjjril0" path="res://Stats Template/CharacterStats.cs" id="1_cwsv8"]
+
+[resource]
+script = ExtResource("1_cwsv8")
+level = 20
+rank = "С"
+enemy_tier = 1
+metadata/_custom_type_script = "uid://3xfw8tjjril0"

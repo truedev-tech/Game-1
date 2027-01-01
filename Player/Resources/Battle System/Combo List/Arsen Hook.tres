@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://cfi5xv7ttskby"]
+
+[ext_resource type="Script" uid="uid://bo3usu1416ivc" path="res://Player/Scripts/Battle System/AttackData.cs" id="1_3rhmy"]
+
+[resource]
+script = ExtResource("1_3rhmy")
+anim_name = "Friend1/Hook (Boxing)"
+damage = 10.0
+action_gain_on_hit = 25.0
+display_name = "Hook"
+metadata/_custom_type_script = "uid://bo3usu1416ivc"

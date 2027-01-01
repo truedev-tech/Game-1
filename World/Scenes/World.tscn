@@ -3,6 +3,17 @@
 [ext_resource type="PackedScene" uid="uid://b1vhabsw7q0hk" path="res://World/Scenes/Place.tscn" id="1_7nauu"]
 [ext_resource type="PackedScene" uid="uid://cx4w7bm13k6l" path="res://Player/Scenes/x_bot.tscn" id="2_1f3d4"]
 [ext_resource type="PackedScene" uid="uid://b0j6mebs4xhi6" path="res://Enemy/Scenes/Enemy(Knight).tscn" id="3_1f3d4"]
+[ext_resource type="Script" uid="uid://3xfw8tjjril0" path="res://Stats Template/CharacterStats.cs" id="3_kjd56"]
+[ext_resource type="PackedScene" uid="uid://dhhkfll0fnvm1" path="res://Party/Friend1/Scenes/Friend 1.tscn" id="4_y3w7q"]
+
+[sub_resource type="Resource" id="Resource_vcy1j"]
+script = ExtResource("3_kjd56")
+level = 17
+base_speed = 2.5
+spint_coeffidient = 2.0
+dodge_magnitude = 30.0
+custom_blend = 0.2
+metadata/_custom_type_script = "uid://3xfw8tjjril0"
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1f3d4"]
 
@@ -13,15 +24,21 @@ transform = Transform3D(20, 0, 0, 0, 0.25, 0, 0, 0, 20, 0, 0, 0)
 
 [node name="X Bot" parent="." unique_id=1733787495 instance=ExtResource("2_1f3d4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17989111, -3.4873948)
+stats = SubResource("Resource_vcy1j")
 
-[node name="Enemy(Knight)" parent="." unique_id=200536219 node_paths=PackedStringArray("detection_shape", "_player") instance=ExtResource("3_1f3d4")]
+[node name="Enemy(Knight)" parent="." unique_id=200536219 node_paths=PackedStringArray("detection_shape") instance=ExtResource("3_1f3d4")]
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, -1.069, 0, 4.216)
 detection_shape = NodePath("../Area3D/CollisionShape3D")
-_player = NodePath("../X Bot")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1818239611]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.2155523)
+collision_layer = 128
+collision_mask = 6
+monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=912127067]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 4.9085197, 0)
 shape = SubResource("BoxShape3D_1f3d4")
+
+[node name="Friend1" parent="." unique_id=2054993826 instance=ExtResource("4_y3w7q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14145285, -5.740774)

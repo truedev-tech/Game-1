@@ -2,7 +2,7 @@ using Godot;
 
 public partial class Player_Interface : Control
 {
-    [Export] public Parameters_P parameters_p;
+    [Export] public CharacterStats stats;
     public float stamina = 0.0f;
     public float hp = 0.0f;
     [Export] public Player player;

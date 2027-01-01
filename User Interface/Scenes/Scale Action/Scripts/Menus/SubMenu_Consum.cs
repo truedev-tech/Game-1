@@ -82,4 +82,10 @@ public partial class SubMenu_Consum : BoxContainer             // Подменю
         RebuildItemList();                                      // Перестраиваем список — обновляем текст кнопок (и disabled, если предмет закончился)
     }                                                           // Закрываем тело метода OnItemPressed
 
+    public void Open()
+    {
+        Visible = true;
+        if (_item_buttons.Count > 0)
+            _item_buttons[0].GrabFocus();
+    }
 }                                                               // Закрываем тело класса SubMenu_Consum

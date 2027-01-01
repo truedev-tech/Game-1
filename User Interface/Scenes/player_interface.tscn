@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://dubeumvflyo3d"]
 
 [ext_resource type="Script" uid="uid://coddi3gpbybod" path="res://User Interface/Scripts/Player_Interface.cs" id="1_36341"]
+[ext_resource type="Resource" uid="uid://i2pk01vwbo7m" path="res://Player/Player.tres" id="2_64hki"]
 [ext_resource type="PackedScene" uid="uid://ca63bpvyv8lil" path="res://User Interface/Scenes/Bars/Health_bar.tscn" id="2_j2dam"]
-[ext_resource type="Resource" uid="uid://kpf4ta36l7go" path="res://Player/Resources/Parametrs/Player.tres" id="2_r6n75"]
 [ext_resource type="PackedScene" uid="uid://cqu8xr8q35mgw" path="res://User Interface/Scenes/Bars/Stamina_Bar.tscn" id="3_r6n75"]
 [ext_resource type="PackedScene" uid="uid://8men8bf5lout" path="res://User Interface/Scenes/Bars/Action_Real_Time_Bar.tscn" id="4_64hki"]
 [ext_resource type="PackedScene" uid="uid://b05kq2oqlfq07" path="res://User Interface/Scenes/Scale Action/Scale Action.tscn" id="5_dltr5"]
+[ext_resource type="PackedScene" uid="uid://cjq44872kovaq" path="res://User Interface/Scenes/Party List.tscn" id="6_64hki"]
 [ext_resource type="PackedScene" uid="uid://ckw7soltoq7ny" path="res://User Interface/Scenes/Combo List/Chronology_of_Blows.tscn" id="6_i2mo2"]
 [ext_resource type="Script" uid="uid://bws8dt8wwpnin" path="res://User Interface/Scripts/Combo List/ChronologyOfBlows.cs" id="6_j2dam"]
 
@@ -17,7 +18,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_36341")
-parameters_p = ExtResource("2_r6n75")
+stats = ExtResource("2_64hki")
 stamina_bar = NodePath("Bars/StaminaBar")
 health_bar = NodePath("Bars/HealthBar")
 
@@ -30,6 +31,7 @@ vertical = true
 [node name="HealthBar" parent="Bars" unique_id=1825931163 instance=ExtResource("2_j2dam")]
 unique_name_in_owner = true
 layout_mode = 2
+fill_mode = 0
 
 [node name="HSeparator" type="HSeparator" parent="Bars" unique_id=456341049]
 layout_mode = 2
@@ -49,27 +51,12 @@ max_value = 100.0
 step = 0.1
 fill_mode = 0
 
+[node name="Party List" parent="." unique_id=1756106281 instance=ExtResource("6_64hki")]
+layout_mode = 1
+
 [node name="Scale Action" parent="." unique_id=1838050229 node_paths=PackedStringArray("player_interface") instance=ExtResource("5_dltr5")]
 layout_mode = 1
 player_interface = NodePath("..")
-
-[node name="Party List" type="PanelContainer" parent="." unique_id=1578447534]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.9652778
-anchor_top = 0.9382716
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -109.0
-offset_top = -109.0
-grow_horizontal = 0
-grow_vertical = 0
-metadata/_edit_use_anchors_ = true
-
-[node name="Label" type="Label" parent="Party List" unique_id=499713231]
-layout_mode = 2
-size_flags_horizontal = 4
-text = "Party List"
 
 [node name="Combo List" type="Control" parent="." unique_id=2030900068 node_paths=PackedStringArray("move_list_label", "complete_moves_label", "player_interface")]
 self_modulate = Color(1, 1, 1, 0)
